@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import FestivalCard from '../components/FestivalCard.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Section from '../components/Section.astro';
-import { festivals } from '../data/destination';
+import { festivalVisitorEtiquette, festivals } from '../data/destination';
 ---
 
 <BaseLayout
@@ -28,4 +28,33 @@ import { festivals } from '../data/destination';
 			{festivals.map((festival) => <FestivalCard festival={festival} />)}
 		</div>
 	</Section>
+	<Section
+		id="visitor-etiquette"
+		kicker="A few thoughtful ways to join in"
+		description="Every celebration belongs to its community. A little care helps keep the welcome warm."
+	>
+		<h2 slot="title">Celebrate with<br /><em>care and curiosity.</em></h2>
+		<ul class="etiquette-list">
+			{festivalVisitorEtiquette.map((tip) => <li class="reveal">{tip}</li>)}
+		</ul>
+	</Section>
 </BaseLayout>
+
+<style>
+	.etiquette-list {
+		display: grid;
+		max-width: 900px;
+		margin: 0;
+		padding: 0;
+		gap: 0;
+		list-style: none;
+	}
+
+	.etiquette-list li {
+		padding: 1.2rem 0;
+		border-bottom: 1px solid var(--line);
+		color: var(--muted-ink);
+		font-size: 0.88rem;
+		line-height: 1.7;
+	}
+</style>

@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import { visitorInformation } from '../data/destination';
+---
+
+<BaseLayout
+	title="Plan Your Visit | Laoag & Paoay Heritage Guide"
+	description="Plan a trip to Laoag and Paoay with travel guidance, seasonal tips, tourism office hours, and a visitor inquiry form."
+>
+	<PageHeader
+		eyebrow="A little planning, a richer journey"
+		title="Your way"
+		accentTitle="to the north."
+		description="Practical notes for getting to Laoag and Paoay, choosing when to visit, and asking local tourism offices for current details."
+		image="https://upload.wikimedia.org/wikipedia/commons/9/92/4x4_riders_at_La_Paz_Sand_Dunes%2C_Laoag%2C_2015.jpg"
+		imageAlt="Visitors exploring the La Paz Sand Dunes in Laoag"
+	/>
+	<Section
+		id="visitor-information"
+		kicker="Before you set out"
+		description="Schedules, weather, and office hours can change. Confirm time-sensitive details with local providers before travelling."
+	>
+		<h2 slot="title">Know before<br /><em>you go.</em></h2>
+		<div class="visitor-grid">
+			{visitorInformation.map((item) => (
+				<article class="visitor-card reveal">
+					<h3>{item.title}</h3>
+					<p>{item.description}</p>
+				</article>
+			))}
+		</div>
+	</Section>
+	<Section
+		id="visitor-inquiry"
+		kicker="Tourism inquiry & visitor feedback"
+		description="Ask a question, share feedback, or send a correction to help make this guide more useful."
+	>
+		<h2 slot="title">A question<br /><em>for the road?</em></h2>
+		<ContactForm />
+	</Section>
+</BaseLayout>
+
+<style>
+	.visitor-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.25rem;
+	}
+
+	.visitor-card {
+		padding: 1.5rem;
+		background: var(--surface);
+	}
+
+	.visitor-card h3 {
+		margin: 0;
+		font-family: var(--font-display);
+		font-size: 1.45rem;
+		font-weight: 500;
+		letter-spacing: -0.035em;
+	}
+
+	.visitor-card p {
+		margin: 0.9rem 0 0;
+		color: var(--muted-ink);
+		font-size: 0.8rem;
+		line-height: 1.8;
+	}
+
+	@media (max-width: 760px) {
+		.visitor-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

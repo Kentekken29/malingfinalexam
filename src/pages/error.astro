@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+
+export const prerender = false;
+
+const reason = Astro.url.searchParams.get('reason');
+const message =
+	reason === 'configuration'
+		? 'The inquiry form is not configured yet. Please try again later or contact the site owner.'
+		: reason === 'delivery'
+			? 'We could not deliver your message just now. Please try again later.'
+			: reason === 'spam'
+				? 'The form could not be accepted. Please return and try again.'
+				: 'Please check the form details and try submitting again.';
+---
+
+<BaseLayout
+	title="Message Not Sent | Laoag & Paoay Heritage Guide"
+	description="The visitor inquiry could not be sent. Review the form and try again."
+>
+	<PageHeader
+		eyebrow="Let’s try that again"
+		title="Message"
+		accentTitle="not sent."
+		description={message}
+		image="https://upload.wikimedia.org/wikipedia/commons/9/92/4x4_riders_at_La_Paz_Sand_Dunes%2C_Laoag%2C_2015.jpg"
+		imageAlt="The open dunes of Laoag"
+	/>
+	<Section kicker="Need a hand?">
+		<h2 slot="title">Back to the<br /><em>visitor guide.</em></h2>
+		<p class="reveal">Check the required fields and try again. If the problem continues, contact the site owner.</p>
+		<a class="retry-link" href="/visit#visitor-inquiry">Return to the inquiry form</a>
+	</Section>
+</BaseLayout>
+
+<style>
+	.retry-link {
+		display: inline-flex;
+		margin-top: 1rem;
+		padding: 0.8rem 1rem;
+		border: 1px solid var(--line);
+		color: var(--accent-strong);
+		font-size: 0.75rem;
+	}
+</style>

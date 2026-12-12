@@ -1,38 +1,50 @@
 ---
-interface Props {
-	recipient?: string;
-}
-
-const { recipient = '' } = Astro.props;
 ---
 
-<form class="contact-form reveal" data-contact-form data-recipient={recipient}>
+<form class="contact-form reveal" action="/api/contact" method="POST">
+	<div class="form-trap" aria-hidden="true">
+		<label>
+			Leave this field empty
+			<input name="company" tabindex="-1" autocomplete="off" />
+		</label>
+	</div>
 	<div class="contact-fields">
 		<label>
 			Your name
-			<input name="name" autocomplete="name" required />
+			<input name="name" autocomplete="name" maxlength="100" required />
 		</label>
 		<label>
 			Your email
-			<input name="email" type="email" autocomplete="email" required />
+			<input name="email" type="email" autocomplete="email" maxlength="254" required />
 		</label>
 	</div>
 	<label>
 		Subject
-		<input name="subject" required />
+		<input name="subject" maxlength="150" required />
 	</label>
 	<label>
 		Message
-		<textarea name="message" rows="6" required></textarea>
+		<textarea name="message" rows="6" maxlength="5000" required></textarea>
 	</label>
-	<button type="submit">Prepare message <span aria-hidden="true">↗</span></button>
+	<button type="submit">Send inquiry <span aria-hidden="true">↗</span></button>
 </form>
 
 <style>
 	.contact-form {
+		position: relative;
 		max-width: 760px;
 		display: grid;
 		gap: 1.2rem;
+	}
+
+	.form-trap {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
 	}
 
 	.contact-fields {
@@ -96,24 +108,3 @@ const { recipient = '' } = Astro.props;
 		}
 	}
 </style>
-
-<script>
-	const forms = document.querySelectorAll<HTMLFormElement>('[data-contact-form]');
-
-	forms.forEach((form) => {
-		form.addEventListener('submit', (event) => {
-			event.preventDefault();
-			const fields = new FormData(form);
-			const name = String(fields.get('name') ?? '');
-			const email = String(fields.get('email') ?? '');
-			const subject = String(fields.get('subject') ?? '');
-			const message = String(fields.get('message') ?? '');
-			const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
-			const recipient = form.dataset.recipient ?? '';
-			const encodedRecipient = encodeURIComponent(recipient).replace(/%40/gi, '@');
-			const mailto = `mailto:${encodedRecipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
-			window.location.href = mailto;
-		});
-	});
-</script>

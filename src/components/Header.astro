@@ -4,7 +4,7 @@ const navigation = [
 	{ label: 'Landmarks', href: '/landmarks' },
 	{ label: 'Festivals', href: '/festivals' },
 	{ label: 'Culture', href: '/culture' },
-	{ label: 'Contact', href: '/contact' },
+	{ label: 'Visit', href: '/visit' },
 ];
 const currentPath = Astro.url.pathname;
 ---
@@ -30,7 +30,7 @@ const currentPath = Astro.url.pathname;
 			<span class="theme-icon" aria-hidden="true">◐</span>
 			<span class="theme-label">Dark mode</span>
 		</button>
-		<a class="header-cta" href="/landmarks">
+		<a class="header-cta" href="/visit">
 			Plan your visit <span aria-hidden="true">↗</span>
 		</a>
 	</div>
@@ -191,11 +191,6 @@ const currentPath = Astro.url.pathname;
 		}
 	}
 
-	@media (max-width: 360px) {
-		nav .nav-link[href='/contact'] {
-			display: none;
-		}
-	}
 </style>
 
 <script>

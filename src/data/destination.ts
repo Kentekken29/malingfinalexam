@@ -150,3 +150,28 @@ export const featuredHighlights = [
 	landmarks[3],
 	festivals[0],
 ];
+
+export const festivalVisitorEtiquette = [
+	'Ask permission before photographing performers, vendors, or community members.',
+	'Follow instructions from event marshals and respect barriers, procession routes, and sacred spaces.',
+	'Support local vendors, keep shared areas clean, and dispose of waste responsibly.',
+	'Festival schedules can change; confirm dates, road closures, and access details with local organizers.',
+];
+
+export const visitorInformation = [
+	{
+		title: 'Getting to Laoag and Paoay',
+		description:
+			'Laoag is served by Laoag International Airport and by intercity buses from Manila and other northern cities. From Laoag, local jeepneys, tricycles, taxis, and arranged transfers can take you toward Paoay. Check current routes, fares, flight schedules, and road conditions before departure.',
+	},
+	{
+		title: 'When to visit',
+		description:
+			'November through May is generally the drier part of the year; December to February is often cooler, while March to May can be very hot. June through October brings greater rain and typhoon risk. Check the forecast and local advisories, and confirm festival dates because schedules may change.',
+	},
+	{
+		title: 'Tourism office hours',
+		description:
+			'For planning, allow for typical local-government office hours: Monday to Friday, around 8:00 a.m. to 5:00 p.m. Philippine time, excluding public holidays. Tourism desk hours and locations can vary; contact the Laoag City or Paoay Municipal Tourism Office directly before making a special trip.',
+	},
+];

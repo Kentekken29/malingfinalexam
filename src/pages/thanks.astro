@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+---
+
+<BaseLayout
+	title="Thank You | Laoag & Paoay Heritage Guide"
+	description="Your visitor inquiry has been sent to the Ilocos Norte Heritage Guide."
+>
+	<PageHeader
+		eyebrow="Message received"
+		title="Thank you"
+		accentTitle="for reaching out."
+		description="Your note has been sent. We appreciate you helping us make this visitor guide more useful."
+		image="https://upload.wikimedia.org/wikipedia/commons/9/92/4x4_riders_at_La_Paz_Sand_Dunes%2C_Laoag%2C_2015.jpg"
+		imageAlt="The open dunes of Laoag"
+	/>
+	<Section kicker="Keep exploring">
+		<h2 slot="title">The next story<br /><em>is waiting.</em></h2>
+		<p class="reveal">Browse the landmarks, festivals, and local culture while you plan your trip.</p>
+		<div class="thank-you-links">
+			<a href="/landmarks">Explore landmarks</a>
+			<a href="/festivals">See festivals</a>
+			<a href="/visit">Back to visitor guide</a>
+		</div>
+	</Section>
+</BaseLayout>
+
+<style>
+	.thank-you-links {
+		display: flex;
+		gap: 1rem;
+		flex-wrap: wrap;
+	}
+
+	.thank-you-links a {
+		padding: 0.8rem 1rem;
+		border: 1px solid var(--line);
+		color: var(--accent-strong);
+		font-size: 0.75rem;
+	}
+</style>
