@@ -36,10 +36,12 @@ const {
 		<title>{title}</title>
 	</head>
 	<body>
+		<div class="scroll-progress" aria-hidden="true"></div>
 		<Header />
 		<main>
 			<slot />
 		</main>
 		<Footer />
+		<script src="../scripts/animations.js"></script>
 	</body>
 </html>

@@ -27,7 +27,7 @@ import { featuredHighlights } from '../data/destination';
 			<span class="section-number">01</span>
 			<span class="vertical-label">A place to remember</span>
 		</div>
-		<div class="intro-main">
+		<div class="intro-main reveal">
 			<p class="section-kicker">A different kind of north</p>
 			<h2>Walk through history.<br /><em>Follow the sand.</em></h2>
 			<div class="intro-bottom">
@@ -43,13 +43,13 @@ import { featuredHighlights } from '../data/destination';
 				</p>
 			</div>
 		</div>
-		<div class="intro-stamp" aria-hidden="true">
+		<div class="intro-stamp reveal" aria-hidden="true">
 			<span>Ilocos</span><strong>Norte</strong><span>Philippines</span>
 		</div>
 	</section>
 
 	<section class="highlights section-wrap" id="highlights">
-		<div class="section-heading">
+		<div class="section-heading reveal">
 			<div>
 				<p class="section-kicker">A few reasons to wander</p>
 				<h2>Landmarks with<br /><em>stories in their stones.</em></h2>
@@ -60,7 +60,7 @@ import { featuredHighlights } from '../data/destination';
 	</section>
 
 	<section class="explore-band">
-		<div class="explore-inner">
+		<div class="explore-inner reveal">
 			<p class="section-kicker">Make a little room for wonder</p>
 			<h2>There’s more to<br /><em>Ilocos than one day.</em></h2>
 			<p>From UNESCO-listed stonework to festival days and dune sunsets, let the next story find you.</p>
@@ -100,7 +100,6 @@ import { featuredHighlights } from '../data/destination';
 	.hero-image {
 		object-fit: cover;
 		object-position: center 54%;
-		animation: reveal 1.2s ease-out both;
 	}
 
 	.hero-shade {
@@ -112,7 +111,6 @@ import { featuredHighlights } from '../data/destination';
 		position: relative;
 		width: min(100% - 3rem, 1280px);
 		margin: 5rem auto 0;
-		animation: rise-in 700ms 100ms both;
 	}
 
 	.eyebrow,
@@ -215,7 +213,7 @@ import { featuredHighlights } from '../data/destination';
 		display: flex;
 		align-items: flex-start;
 		gap: 1rem;
-		color: #82664f;
+		color: var(--muted-ink);
 		font-size: 0.65rem;
 		letter-spacing: 0.12em;
 		text-transform: uppercase;
@@ -230,7 +228,7 @@ import { featuredHighlights } from '../data/destination';
 	}
 
 	.section-kicker {
-		color: #82664f;
+		color: var(--muted-ink);
 	}
 
 	h2 {
@@ -261,7 +259,7 @@ import { featuredHighlights } from '../data/destination';
 
 	.intro-detail {
 		margin: 0;
-		color: #746456;
+		color: var(--muted-ink);
 		font-size: 0.8rem;
 		line-height: 1.8;
 	}
@@ -278,7 +276,7 @@ import { featuredHighlights } from '../data/destination';
 		flex-direction: column;
 		border: 1px solid #c9b797;
 		border-radius: 50%;
-		color: #82664f;
+		color: var(--muted-ink);
 		font-size: 0.55rem;
 		letter-spacing: 0.1em;
 		text-transform: uppercase;
@@ -343,7 +341,7 @@ import { featuredHighlights } from '../data/destination';
 
 	.explore-inner > p:not(.section-kicker) {
 		margin: 1.2rem 0 2rem;
-		color: #746456;
+		color: var(--muted-ink);
 		font-size: 0.84rem;
 		line-height: 1.7;
 	}
@@ -375,7 +373,7 @@ import { featuredHighlights } from '../data/destination';
 		justify-content: center;
 		gap: 1.5rem;
 		flex-wrap: wrap;
-		color: #746456;
+		color: var(--muted-ink);
 		font-size: 0.62rem;
 		letter-spacing: 0.06em;
 		text-transform: uppercase;
@@ -404,16 +402,6 @@ import { featuredHighlights } from '../data/destination';
 
 	.swatch.accents {
 		background: linear-gradient(135deg, #a64f32 50%, #d7a244 50%);
-	}
-
-	@keyframes rise-in {
-		from { opacity: 0; transform: translateY(14px); }
-		to { opacity: 1; transform: translateY(0); }
-	}
-
-	@keyframes reveal {
-		from { transform: scale(1.04); }
-		to { transform: scale(1); }
 	}
 
 	@media (max-width: 760px) {
@@ -475,10 +463,4 @@ import { featuredHighlights } from '../data/destination';
 		}
 	}
 
-	@media (prefers-reduced-motion: reduce) {
-		.hero-image,
-		.hero-content {
-			animation: none;
-		}
-	}
 </style>

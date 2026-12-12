@@ -6,7 +6,7 @@ interface Props {
 const { recipient = '' } = Astro.props;
 ---
 
-<form class="contact-form" data-contact-form data-recipient={recipient}>
+<form class="contact-form reveal" data-contact-form data-recipient={recipient}>
 	<div class="contact-fields">
 		<label>
 			Your name
@@ -25,10 +25,6 @@ const { recipient = '' } = Astro.props;
 		Message
 		<textarea name="message" rows="6" required></textarea>
 	</label>
-	<p class="contact-form-note">
-		This opens your default email app with your message ready to send. Add a recipient email to this component's
-		<code>recipient</code> prop to prefill it.
-	</p>
 	<button type="submit">Prepare message <span aria-hidden="true">↗</span></button>
 </form>
 
@@ -73,17 +69,6 @@ const { recipient = '' } = Astro.props;
 	textarea:focus {
 		border-color: var(--accent-strong);
 		outline: 2px solid color-mix(in srgb, var(--accent-strong) 25%, transparent);
-	}
-
-	.contact-form-note {
-		margin: 0;
-		color: var(--muted-ink);
-		font-size: 0.72rem;
-		line-height: 1.7;
-	}
-
-	code {
-		font-size: 0.7rem;
 	}
 
 	button {

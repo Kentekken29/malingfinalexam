@@ -16,7 +16,7 @@
 	color-scheme: light;
 	--page-bg: #f2e7d2;
 	--page-ink: #35251d;
-	--muted-ink: #746456;
+	--muted-ink: #66584b;
 	--surface: #fbf7ef;
 	--surface-soft: #e7d8bd;
 	--line: #c9b797;
@@ -45,9 +45,6 @@
 	--color-sienna: #d77a56;
 	--color-gold: #e3b457;
 	--color-paper: #2f231c;
-	--page-bg: #241a15;
-	--page-ink: #f2e7d2;
-	--muted-ink: #c4b39b;
 	--surface: #2f231c;
 	--surface-soft: #35251d;
 	--line: #66503e;
@@ -81,6 +78,19 @@ a {
 img {
 	display: block;
 	max-width: 100%;
+}
+
+.scroll-progress {
+	position: fixed;
+	z-index: 20;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 3px;
+	background: var(--accent);
+	pointer-events: none;
+	transform: scaleX(0);
+	transform-origin: left center;
 }
 
 ::selection {
@@ -281,6 +291,10 @@ html.dark .contact-form button {
 }
 
 @media (prefers-reduced-motion: reduce) {
+	:root {
+		scroll-behavior: auto;
+	}
+
 	.heritage-card-image img {
 		transition: none;
 	}

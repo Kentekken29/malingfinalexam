@@ -8,7 +8,7 @@ interface Props {
 const { festival } = Astro.props;
 ---
 
-<article class="heritage-card" id={festival.slug}>
+<article class="heritage-card reveal" id={festival.slug}>
 	<div class="heritage-card-image">
 		<img src={festival.image} alt={festival.imageAlt} loading="lazy" />
 		<span class="heritage-card-label">Festival</span>

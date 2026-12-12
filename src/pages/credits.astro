@@ -26,10 +26,10 @@ const creditedPhotos = [...landmarks, ...festivals].filter(
 		kicker="Image credits"
 		description="Each linked source includes the original image details and license terms."
 	>
-		<h2 slot="title">Photographers &amp;<br /><em>their work.</em></h2>
+		<h2 slot="title" class="reveal">Photographers &amp;<br /><em>their work.</em></h2>
 		<ul class="credit-list">
 			{creditedPhotos.map((item) => (
-				<li>
+				<li class="reveal">
 					<div>
 						<h3>{item.title}</h3>
 						<p>{item.imageCredit}</p>

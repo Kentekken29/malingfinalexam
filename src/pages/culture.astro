@@ -17,7 +17,7 @@ import PageHeader from '../components/PageHeader.astro';
 	/>
 	<section class="culture-intro">
 		<div class="culture-side"><span>01</span> ROOTED IN ILOCOS</div>
-		<div class="culture-copy">
+		<div class="culture-copy reveal">
 			<p class="section-kicker">A little context, a little curiosity</p>
 			<h2>Deep roots.<br /><em>Warm welcomes.</em></h2>
 			<p class="lead">
@@ -34,7 +34,7 @@ import PageHeader from '../components/PageHeader.astro';
 	</section>
 	<section class="culture-feature">
 		<div class="culture-photo" role="img" aria-label="A table set with local food to share"></div>
-		<div class="feature-copy">
+		<div class="feature-copy reveal">
 			<p class="section-kicker">Best enjoyed together</p>
 			<h2>Pull up a chair.<br /><em>Taste Ilocos.</em></h2>
 			<p>
@@ -45,7 +45,7 @@ import PageHeader from '../components/PageHeader.astro';
 			<a href="/festivals">Meet the celebrations <span aria-hidden="true">↗</span></a>
 		</div>
 	</section>
-	<section class="culture-note">
+	<section class="culture-note reveal">
 		<p class="section-kicker">Travel gently</p>
 		<h2>Be a good guest.<br /><em>Carry the stories well.</em></h2>
 		<p>Ask before photographing people, support local makers, and follow community guidance at churches, museums, and cultural events.</p>
@@ -111,7 +111,7 @@ import PageHeader from '../components/PageHeader.astro';
 	.culture-side {
 		display: flex;
 		gap: 0.75rem;
-		color: #82664f;
+		color: var(--muted-ink);
 		font-size: 0.62rem;
 		letter-spacing: 0.1em;
 		text-transform: uppercase;
@@ -122,7 +122,7 @@ import PageHeader from '../components/PageHeader.astro';
 	}
 
 	.section-kicker {
-		color: #82664f;
+		color: var(--muted-ink);
 	}
 
 	h2 {
@@ -143,7 +143,7 @@ import PageHeader from '../components/PageHeader.astro';
 	.culture-copy p:not(.section-kicker),
 	.feature-copy > p:not(.section-kicker),
 	.culture-note > p:not(.section-kicker) {
-		color: #746456;
+		color: var(--muted-ink);
 		font-size: 0.84rem;
 		line-height: 1.9;
 	}
