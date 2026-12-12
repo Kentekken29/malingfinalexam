@@ -23,8 +23,6 @@
 	--accent: #d7a244;
 	--accent-strong: #8c5136;
 	--accent-burnt: #a64f32;
-	--font-display: "Playfair Display", Georgia, serif;
-	--font-body: "DM Sans", Arial, sans-serif;
 	font-family: var(--font-body);
 	font-synthesis: none;
 	text-rendering: optimizeLegibility;
@@ -219,7 +217,6 @@ html.dark .heritage-card {
 html.dark .intro-detail,
 html.dark .intro-lead,
 html.dark .explore-inner > p:not(.section-kicker),
-html.dark .page-heading > p,
 html.dark .card-description,
 html.dark .text-link,
 html.dark .culture-copy p:not(.section-kicker),

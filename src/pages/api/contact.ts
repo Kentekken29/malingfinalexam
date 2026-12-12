@@ -20,6 +20,14 @@ type ContactDestination =
 	| '/error?reason=sender'
 	| '/error?reason=delivery';
 
+const HTML_ENTITIES: Record<string, string> = {
+	'&': '&amp;',
+	'<': '&lt;',
+	'>': '&gt;',
+	'"': '&quot;',
+	"'": '&#39;',
+};
+
 function jsonResponse(status: number, body: ContactResponseBody) {
 	return Response.json(body, { status });
 }
@@ -46,17 +54,7 @@ function getStringField(value: unknown) {
 }
 
 function escapeHtml(value: string) {
-	return value.replace(/[&<>"']/g, (character) => {
-		const entities: Record<string, string> = {
-			'&': '&amp;',
-			'<': '&lt;',
-			'>': '&gt;',
-			'"': '&quot;',
-			"'": '&#39;',
-		};
-
-		return entities[character];
-	});
+	return value.replace(/[&<>"']/g, (character) => HTML_ENTITIES[character]);
 }
 
 export const POST: APIRoute = async ({ request }) => {
