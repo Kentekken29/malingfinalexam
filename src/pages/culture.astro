@@ -1,26 +1,20 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
 ---
 
 <BaseLayout
 	title="Ilocano Culture & Local Life | Laoag & Paoay Heritage Guide"
 	description="Discover Ilocano food, inabel weaving, local celebrations, and everyday life in Laoag and Paoay."
 >
-	<section class="page-hero">
-		<div class="page-hero-content">
-			<p class="eyebrow">A province with many stories <span></span> Laoag & Paoay</p>
-			<h1>Feel the place<br /><em>behind the landmarks.</em></h1>
-			<p>Meet Ilocos Norte through its language, craft, food, and traditions.</p>
-		</div>
-		<a
-			class="page-hero-credit"
-			href="https://commons.wikimedia.org/wiki/File:4x4_riders_at_La_Paz_Sand_Dunes,_Laoag,_2015.jpg"
-			target="_blank"
-			rel="noreferrer"
-		>
-			La Paz Sand Dunes photo: Luzviminda7641 · CC0
-		</a>
-	</section>
+	<PageHeader
+		eyebrow="A province with many stories · Laoag & Paoay"
+		title="Feel the place"
+		accentTitle="behind the landmarks."
+		description="Meet Ilocos Norte through its language, craft, food, and traditions."
+		image="https://upload.wikimedia.org/wikipedia/commons/9/92/4x4_riders_at_La_Paz_Sand_Dunes%2C_Laoag%2C_2015.jpg"
+		imageAlt="Visitors riding across La Paz Sand Dunes in Laoag"
+	/>
 	<section class="culture-intro">
 		<div class="culture-side"><span>01</span> ROOTED IN ILOCOS</div>
 		<div class="culture-copy">
@@ -60,31 +54,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 </BaseLayout>
 
 <style>
-	.page-hero {
-		position: relative;
-		display: flex;
-		min-height: 590px;
-		align-items: flex-end;
-		background-image: linear-gradient(90deg, rgb(36 26 21 / 78%), rgb(36 26 21 / 12%)),
-			url('https://upload.wikimedia.org/wikipedia/commons/9/92/4x4_riders_at_La_Paz_Sand_Dunes%2C_Laoag%2C_2015.jpg');
-		background-position: center 55%;
-		background-size: cover;
-		color: #fff;
-	}
-
-	.page-hero-content {
-		width: min(100% - 3rem, 1280px);
-		margin: 0 auto 5rem;
-	}
-
-	.page-hero-credit {
-		position: absolute;
-		right: max(1rem, calc((100% - 1280px) / 2));
-		bottom: 1.25rem;
-		color: rgb(255 255 255 / 80%);
-		font-size: 0.65rem;
-	}
-
 	.eyebrow,
 	.section-kicker {
 		margin: 0;
@@ -240,15 +209,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 	}
 
 	@media (max-width: 700px) {
-		.page-hero {
-			min-height: 510px;
-		}
-
-		.page-hero-content {
-			width: min(100% - 2rem, 1280px);
-			margin-bottom: 3.5rem;
-		}
-
 		.culture-intro {
 			width: min(100% - 2rem, 1120px);
 			padding-block: 5rem;

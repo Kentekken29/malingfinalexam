@@ -1,0 +1,107 @@
+---
+interface Props {
+	eyebrow: string;
+	title: string;
+	accentTitle: string;
+	description: string;
+	image: string;
+	imageAlt: string;
+}
+
+const {
+	eyebrow,
+	title,
+	accentTitle,
+	description,
+	image,
+	imageAlt,
+} = Astro.props;
+---
+
+<header class="page-header">
+	<img class="page-header-image" src={image} alt={imageAlt} fetchpriority="high" />
+	<div class="page-header-shade"></div>
+	<div class="page-header-copy">
+		<p class="page-header-eyebrow">{eyebrow}</p>
+		<h1>{title}<br /><em>{accentTitle}</em></h1>
+		<p class="page-header-description">{description}</p>
+	</div>
+</header>
+
+<style>
+	.page-header {
+		position: relative;
+		display: flex;
+		min-height: 560px;
+		align-items: flex-end;
+		overflow: hidden;
+		background: #35251d;
+		color: #fff;
+	}
+
+	.page-header-image,
+	.page-header-shade {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+	}
+
+	.page-header-image {
+		object-fit: cover;
+		object-position: center;
+	}
+
+	.page-header-shade {
+		background: linear-gradient(90deg, rgb(36 26 21 / 78%), rgb(36 26 21 / 10%)),
+			linear-gradient(0deg, rgb(36 26 21 / 30%), transparent 50%);
+	}
+
+	.page-header-copy {
+		position: relative;
+		width: min(100% - 3rem, 1280px);
+		margin: 0 auto 5rem;
+	}
+
+	.page-header-eyebrow {
+		margin: 0;
+		color: rgb(255 255 255 / 82%);
+		font-size: 0.68rem;
+		font-weight: 600;
+		letter-spacing: 0.15em;
+		text-transform: uppercase;
+	}
+
+	h1 {
+		margin: 1.5rem 0 0.8rem;
+		font-family: var(--font-display);
+		font-size: clamp(3.8rem, 8vw, 7.2rem);
+		font-weight: 500;
+		letter-spacing: -0.055em;
+		line-height: 0.96;
+	}
+
+	h1 em {
+		color: #d7a244;
+		font-weight: 500;
+	}
+
+	.page-header-description {
+		max-width: 560px;
+		margin: 0;
+		color: rgb(255 255 255 / 85%);
+		font-size: 0.9rem;
+		line-height: 1.7;
+	}
+
+	@media (max-width: 700px) {
+		.page-header {
+			min-height: 500px;
+		}
+
+		.page-header-copy {
+			width: min(100% - 2rem, 1280px);
+			margin-bottom: 3.5rem;
+		}
+	}
+</style>

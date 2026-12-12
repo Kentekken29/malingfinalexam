@@ -1,0 +1,24 @@
+---
+import type { Highlight } from '../data/destination';
+
+interface Props {
+	landmark: Highlight;
+}
+
+const { landmark } = Astro.props;
+---
+
+<article class="heritage-card" id={landmark.slug}>
+	<div class="heritage-card-image">
+		<img src={landmark.image} alt={landmark.imageAlt} loading="lazy" />
+		<span class="heritage-card-label">Landmark</span>
+	</div>
+	<div class="heritage-card-copy">
+		<p class="heritage-card-location">{landmark.location}</p>
+		<h3>{landmark.title}</h3>
+		<p class="heritage-card-description">{landmark.description}</p>
+		<a class="heritage-card-link" href={`/landmarks#${landmark.slug}`}>
+			Explore landmark <span aria-hidden="true">↗</span>
+		</a>
+	</div>
+</article>

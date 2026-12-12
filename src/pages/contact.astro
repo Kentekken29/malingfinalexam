@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+---
+
+<BaseLayout
+	title="Contact | Laoag & Paoay Heritage Guide"
+	description="Get in touch with questions, corrections, or suggestions for the Ilocos Norte heritage guide."
+>
+	<PageHeader
+		eyebrow="Questions, notes, and local tips"
+		title="Help us tell"
+		accentTitle="the story well."
+		description="Share a correction, suggest a place, or send a note about your Ilocos Norte experience."
+		image="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Paoay_Church_Ilocos_Norte_Philippines.jpg/1280px-Paoay_Church_Ilocos_Norte_Philippines.jpg"
+		imageAlt="Paoay Church in Ilocos Norte"
+	/>
+	<Section
+		id="contact-form"
+		kicker="We’d love to hear from you"
+		description="Your default email app will open with your message. Add a destination email to the ContactForm recipient prop to prefill the recipient."
+	>
+		<h2 slot="title">Send a little<br /><em>something our way.</em></h2>
+		<ContactForm />
+	</Section>
+</BaseLayout>

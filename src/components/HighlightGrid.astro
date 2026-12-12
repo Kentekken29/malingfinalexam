@@ -15,11 +15,6 @@ const { items, linkPrefix } = Astro.props;
 			<div class="card-image-link">
 				<img src={item.image} alt={item.imageAlt} loading="lazy" />
 				<span class="card-category">{item.category}</span>
-				{item.imageCredit && item.imageSource && (
-					<a class="photo-credit" href={item.imageSource} target="_blank" rel="noreferrer">
-						{item.imageCredit}
-					</a>
-				)}
 			</div>
 			<div class="card-copy">
 				<p class="card-location">{item.location}</p>
@@ -77,22 +72,6 @@ const { items, linkPrefix } = Astro.props;
 		font-size: 0.62rem;
 		letter-spacing: 0.1em;
 		text-transform: uppercase;
-	}
-
-	.photo-credit {
-		position: absolute;
-		right: 0.6rem;
-		bottom: 0.6rem;
-		max-width: calc(100% - 1.2rem);
-		padding: 0.35rem 0.5rem;
-		background: rgb(53 37 29 / 82%);
-		color: #fbf7ef;
-		font-size: 0.62rem;
-		line-height: 1.3;
-	}
-
-	.photo-credit:hover {
-		background: #35251d;
 	}
 
 	.card-copy {

@@ -1,0 +1,24 @@
+---
+import type { Highlight } from '../data/destination';
+
+interface Props {
+	festival: Highlight;
+}
+
+const { festival } = Astro.props;
+---
+
+<article class="heritage-card" id={festival.slug}>
+	<div class="heritage-card-image">
+		<img src={festival.image} alt={festival.imageAlt} loading="lazy" />
+		<span class="heritage-card-label">Festival</span>
+	</div>
+	<div class="heritage-card-copy">
+		<p class="heritage-card-location">{festival.location}</p>
+		<h3>{festival.title}</h3>
+		<p class="heritage-card-description">{festival.description}</p>
+		<a class="heritage-card-link" href={`/festivals#${festival.slug}`}>
+			Explore festival <span aria-hidden="true">↗</span>
+		</a>
+	</div>
+</article>

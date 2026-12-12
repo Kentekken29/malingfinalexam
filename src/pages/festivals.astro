@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import HighlightGrid from '../components/HighlightGrid.astro';
+import FestivalCard from '../components/FestivalCard.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
 import { festivals } from '../data/destination';
 ---
 
@@ -8,167 +10,22 @@ import { festivals } from '../data/destination';
 	title="Festivals in Ilocos Norte | Laoag & Paoay Heritage Guide"
 	description="Discover the Pamulinawen, Guling-Guling, Tan-ok ni Ilocano, and Empanada festivals in Ilocos Norte."
 >
-	<section class="page-hero festival-hero">
-		<div class="page-hero-content">
-			<p class="eyebrow">Ilocano traditions <span></span> Laoag & Paoay</p>
-			<h1>When the town<br /><em>takes to the street.</em></h1>
-			<p>Join the music, dancing, and community spirit of Ilocos Norte.</p>
+	<PageHeader
+		eyebrow="Ilocano traditions · Laoag & Paoay"
+		title="When the town"
+		accentTitle="takes to the street."
+		description="Join the music, dancing, and community spirit of Ilocos Norte."
+		image="https://upload.wikimedia.org/wikipedia/commons/2/2b/Traditional_dance_during_pamulinawen.jpg"
+		imageAlt="Traditional dance during the Pamulinawen grand parade in Laoag"
+	/>
+	<Section
+		id="festival-list"
+		kicker="Find your moment"
+		description="From Laoag’s city celebration to Paoay’s pre-Lenten gathering and Batac’s food festivities, these events keep local stories in motion. Confirm dates with local organizers before traveling."
+	>
+		<h2 slot="title">More to celebrate.<br /><em>One proud province.</em></h2>
+		<div class="heritage-card-grid">
+			{festivals.map((festival) => <FestivalCard festival={festival} />)}
 		</div>
-		<a
-			class="page-hero-credit"
-			href="https://commons.wikimedia.org/wiki/File:Traditional_dance_during_pamulinawen.jpg"
-			target="_blank"
-			rel="noreferrer"
-		>
-			Pamulinawen dance photo: Cloverfly09 · CC BY-SA 4.0
-		</a>
-	</section>
-	<section class="page-content">
-		<div class="page-heading">
-			<div>
-				<p class="section-kicker">Find your moment</p>
-				<h2>More to celebrate.<br /><em>One proud province.</em></h2>
-			</div>
-			<p>From Laoag’s city celebration to Paoay’s pre-Lenten gathering and Batac’s food festivities, these events keep local stories in motion. Confirm dates with local organizers before traveling.</p>
-		</div>
-		<HighlightGrid items={festivals} linkPrefix="festivals" />
-	</section>
+	</Section>
 </BaseLayout>
-
-<style>
-	.page-hero {
-		position: relative;
-		display: flex;
-		min-height: 560px;
-		align-items: flex-end;
-		background-position: center;
-		background-size: cover;
-		color: #fff;
-	}
-
-	.festival-hero {
-		background-image: linear-gradient(90deg, rgb(36 26 21 / 78%), rgb(36 26 21 / 10%)),
-			url('https://upload.wikimedia.org/wikipedia/commons/2/2b/Traditional_dance_during_pamulinawen.jpg');
-		background-position: center 48%;
-	}
-
-	.page-hero-content {
-		width: min(100% - 3rem, 1280px);
-		margin: 0 auto 5rem;
-	}
-
-	.page-hero-credit {
-		position: absolute;
-		right: max(1rem, calc((100% - 1280px) / 2));
-		bottom: 1.25rem;
-		color: rgb(255 255 255 / 80%);
-		font-size: 0.65rem;
-	}
-
-	.eyebrow,
-	.section-kicker {
-		margin: 0;
-		font-size: 0.68rem;
-		font-weight: 600;
-		letter-spacing: 0.15em;
-		text-transform: uppercase;
-	}
-
-	.eyebrow {
-		display: flex;
-		align-items: center;
-		gap: 0.7rem;
-		color: rgb(255 255 255 / 82%);
-	}
-
-	.eyebrow span {
-		width: 25px;
-		height: 1px;
-		background: #d7a244;
-	}
-
-	h1,
-	h2 {
-		font-family: var(--font-display);
-		font-weight: 500;
-		letter-spacing: -0.055em;
-	}
-
-	h1 {
-		margin: 1.5rem 0 0.8rem;
-		font-size: clamp(3.8rem, 8vw, 7.2rem);
-		line-height: 0.96;
-	}
-
-	h1 em,
-	h2 em {
-		color: #d7a244;
-		font-weight: 500;
-	}
-
-	.page-hero-content > p:last-child {
-		color: rgb(255 255 255 / 85%);
-		font-size: 0.9rem;
-	}
-
-	.page-content {
-		width: min(100% - 3rem, 1280px);
-		margin-inline: auto;
-		padding-block: 6rem 8rem;
-	}
-
-	.page-heading {
-		display: flex;
-		margin-bottom: 2.5rem;
-		align-items: flex-end;
-		justify-content: space-between;
-		gap: 3rem;
-	}
-
-	.section-kicker {
-		color: #82664f;
-	}
-
-	h2 {
-		margin: 1rem 0 0;
-		font-size: clamp(2.7rem, 5vw, 4.6rem);
-		line-height: 1.06;
-	}
-
-	h2 em {
-		color: #8c5136;
-	}
-
-	.page-heading > p {
-		max-width: 340px;
-		margin: 0 0 0.5rem;
-		color: #746456;
-		font-size: 0.82rem;
-		line-height: 1.8;
-	}
-
-	@media (max-width: 700px) {
-		.page-hero {
-			min-height: 500px;
-		}
-
-		.page-hero-content,
-		.page-content {
-			width: min(100% - 2rem, 1280px);
-		}
-
-		.page-hero-content {
-			margin-bottom: 3.5rem;
-		}
-
-		.page-heading {
-			align-items: flex-start;
-			flex-direction: column;
-			gap: 1rem;
-		}
-
-		.page-content {
-			padding-block: 4rem 5rem;
-		}
-	}
-</style>

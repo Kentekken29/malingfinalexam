@@ -17,6 +17,12 @@
 	--page-bg: #f2e7d2;
 	--page-ink: #35251d;
 	--muted-ink: #746456;
+	--surface: #fbf7ef;
+	--surface-soft: #e7d8bd;
+	--line: #c9b797;
+	--accent: #d7a244;
+	--accent-strong: #8c5136;
+	--accent-burnt: #a64f32;
 	--font-display: "Playfair Display", Georgia, serif;
 	--font-body: "DM Sans", Arial, sans-serif;
 	font-family: var(--font-body);
@@ -39,6 +45,15 @@
 	--color-sienna: #d77a56;
 	--color-gold: #e3b457;
 	--color-paper: #2f231c;
+	--page-bg: #241a15;
+	--page-ink: #f2e7d2;
+	--muted-ink: #c4b39b;
+	--surface: #2f231c;
+	--surface-soft: #35251d;
+	--line: #66503e;
+	--accent: #e3b457;
+	--accent-strong: #e1ad62;
+	--accent-burnt: #d77a56;
 }
 
 * {
@@ -76,4 +91,197 @@ img {
 :focus-visible {
 	outline: 2px solid #a64f32;
 	outline-offset: 4px;
+}
+
+html.dark :focus-visible {
+	outline-color: #e3b457;
+}
+
+.heritage-card-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1.25rem;
+}
+
+.heritage-card {
+	min-width: 0;
+	background: var(--surface);
+}
+
+.heritage-card-image {
+	position: relative;
+	height: clamp(210px, 25vw, 320px);
+	overflow: hidden;
+	background: var(--surface-soft);
+}
+
+.heritage-card-image img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 500ms ease;
+}
+
+.heritage-card:hover .heritage-card-image img {
+	transform: scale(1.04);
+}
+
+.heritage-card-label {
+	position: absolute;
+	top: 1rem;
+	left: 1rem;
+	padding: 0.45rem 0.65rem;
+	background: var(--surface);
+	color: var(--page-ink);
+	font-size: 0.62rem;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.heritage-card-copy {
+	padding: 1.35rem 1.35rem 1.5rem;
+}
+
+.heritage-card-location {
+	margin: 0 0 0.7rem;
+	color: var(--muted-ink);
+	font-size: 0.65rem;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+.heritage-card-copy h3 {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: clamp(1.25rem, 2vw, 1.65rem);
+	font-weight: 500;
+	letter-spacing: -0.035em;
+	line-height: 1.2;
+}
+
+.heritage-card-description {
+	margin: 0.85rem 0 0;
+	color: var(--muted-ink);
+	font-size: 0.8rem;
+	line-height: 1.7;
+}
+
+.heritage-card-link {
+	display: inline-flex;
+	margin-top: 1.2rem;
+	align-items: center;
+	gap: 0.8rem;
+	color: var(--accent-strong);
+	font-size: 0.72rem;
+	font-weight: 600;
+}
+
+.heritage-card-link:hover {
+	color: var(--accent-burnt);
+}
+
+@media (max-width: 760px) {
+	.heritage-card-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 540px) {
+	.heritage-card-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.heritage-card-image {
+		height: 250px;
+	}
+}
+
+html.dark .explore-band,
+html.dark .culture-feature {
+	background: var(--surface-soft);
+}
+
+html.dark .highlight-card,
+html.dark .heritage-card {
+	background: var(--surface);
+}
+
+html.dark .intro-detail,
+html.dark .intro-lead,
+html.dark .explore-inner > p:not(.section-kicker),
+html.dark .page-heading > p,
+html.dark .card-description,
+html.dark .text-link,
+html.dark .culture-copy p:not(.section-kicker),
+html.dark .feature-copy > p:not(.section-kicker),
+html.dark .culture-note > p:not(.section-kicker) {
+	color: var(--muted-ink);
+}
+
+html.dark .intro-aside,
+html.dark .section-kicker,
+html.dark .card-location,
+html.dark .culture-side,
+html.dark .content-section-kicker,
+html.dark .content-section-description {
+	color: var(--muted-ink);
+}
+
+html.dark .intro-stamp {
+	border-color: var(--line);
+	color: var(--muted-ink);
+}
+
+html.dark .intro-stamp strong,
+html.dark .intro h2 em,
+html.dark .section-heading h2 em,
+html.dark .culture-intro h2 em,
+html.dark .culture-feature h2 em,
+html.dark .culture-note h2 em,
+html.dark .content-section-heading em {
+	color: var(--accent-strong);
+}
+
+html.dark .intro,
+html.dark .highlights,
+html.dark .culture-intro,
+html.dark .culture-note {
+	color: var(--page-ink);
+}
+
+html.dark .highlights {
+	border-top-color: var(--line);
+}
+
+html.dark .explore-links a {
+	border-color: var(--line);
+	color: var(--page-ink);
+}
+
+html.dark .explore-links a:hover {
+	background: var(--surface);
+}
+
+html.dark .culture-copy .lead {
+	color: var(--page-ink) !important;
+}
+
+html.dark .text-link:hover,
+html.dark .culture-feature a,
+html.dark .culture-note a {
+	color: var(--accent);
+}
+
+html.dark .contact-form label {
+	color: var(--page-ink);
+}
+
+html.dark .contact-form button {
+	color: #35251d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.heritage-card-image img {
+		transition: none;
+	}
 }

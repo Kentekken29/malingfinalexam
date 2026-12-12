@@ -29,6 +29,10 @@ const {
 		/>
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
+		<script is:inline>
+			const savedTheme = localStorage.getItem('ilocos-theme');
+			document.documentElement.classList.toggle('dark', savedTheme === 'dark');
+		</script>
 		<title>{title}</title>
 	</head>
 	<body>

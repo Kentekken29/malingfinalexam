@@ -65,6 +65,33 @@ export const landmarks: Highlight[] = [
 		imageSource:
 			'https://commons.wikimedia.org/wiki/File:4x4_riders_at_La_Paz_Sand_Dunes,_Laoag,_2015.jpg',
 	},
+	{
+		title: 'Saint Monica Parish Church',
+		slug: 'saint-monica-parish-church',
+		category: 'Landmark',
+		location: 'Sarrat, Ilocos Norte',
+		description:
+			'Explore a historic church complex known for its striking brick facade and centuries-old religious architecture.',
+		image:
+			'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Sarrat_Church_-_Sarrat%2C_Ilocos_Norte.jpg/1280px-Sarrat_Church_-_Sarrat%2C_Ilocos_Norte.jpg',
+		imageAlt: 'Facade of Saint Monica Parish Church in Sarrat',
+		imageCredit: 'M0N FEDERE MD · CC BY-SA 3.0',
+		imageSource: 'https://commons.wikimedia.org/wiki/File:Sarrat_Church_-_Sarrat,_Ilocos_Norte.jpg',
+	},
+	{
+		title: 'Cape Bojeador Lighthouse',
+		slug: 'cape-bojeador-lighthouse',
+		category: 'Landmark',
+		location: 'Burgos, Ilocos Norte',
+		description:
+			'Visit a 19th-century lighthouse standing above the rugged northwestern coastline.',
+		image:
+			'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Cape_Bojeador_Lighthouse%2C_Burgos%2C_Ilocos_Norte.JPG/1280px-Cape_Bojeador_Lighthouse%2C_Burgos%2C_Ilocos_Norte.JPG',
+		imageAlt: 'Cape Bojeador Lighthouse overlooking the Ilocos Norte coast',
+		imageCredit: 'Ma. Isabel Sheila Solidum · CC BY-SA 3.0',
+		imageSource:
+			'https://commons.wikimedia.org/wiki/File:Cape_Bojeador_Lighthouse,_Burgos,_Ilocos_Norte.JPG',
+	},
 ];
 
 export const festivals: Highlight[] = [

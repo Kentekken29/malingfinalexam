@@ -1,0 +1,84 @@
+---
+interface Props {
+	id?: string;
+	kicker?: string;
+	description?: string;
+}
+
+const { id, kicker, description } = Astro.props;
+---
+
+<section class="content-section" id={id}>
+	{(kicker || description) && (
+		<header class="content-section-heading">
+			<div>
+				{kicker && <p class="content-section-kicker">{kicker}</p>}
+				<slot name="title" />
+			</div>
+			{description && <p class="content-section-description">{description}</p>}
+		</header>
+	)}
+	<div class="content-section-body">
+		<slot />
+	</div>
+</section>
+
+<style>
+	.content-section {
+		width: min(100% - 3rem, 1280px);
+		margin-inline: auto;
+		padding-block: 6rem 8rem;
+	}
+
+	.content-section-heading {
+		display: flex;
+		margin-bottom: 2.5rem;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 3rem;
+	}
+
+	.content-section-kicker {
+		margin: 0;
+		color: var(--muted-ink);
+		font-size: 0.68rem;
+		font-weight: 600;
+		letter-spacing: 0.15em;
+		text-transform: uppercase;
+	}
+
+	.content-section-heading :global(h2) {
+		margin: 1rem 0 0;
+		font-family: var(--font-display);
+		font-size: clamp(2.7rem, 5vw, 4.6rem);
+		font-weight: 500;
+		letter-spacing: -0.055em;
+		line-height: 1.06;
+	}
+
+	.content-section-heading :global(em) {
+		color: var(--accent-strong);
+		font-weight: 500;
+	}
+
+	.content-section-description {
+		max-width: 380px;
+		margin: 0 0 0.5rem;
+		color: var(--muted-ink);
+		font-size: 0.82rem;
+		line-height: 1.8;
+	}
+
+	@media (max-width: 700px) {
+		.content-section {
+			width: min(100% - 2rem, 1280px);
+			padding-block: 4rem 5rem;
+		}
+
+		.content-section-heading {
+			align-items: flex-start;
+			flex-direction: column;
+			gap: 1rem;
+		}
+	}
+</style>

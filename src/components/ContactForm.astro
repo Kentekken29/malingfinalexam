@@ -1,0 +1,134 @@
+---
+interface Props {
+	recipient?: string;
+}
+
+const { recipient = '' } = Astro.props;
+---
+
+<form class="contact-form" data-contact-form data-recipient={recipient}>
+	<div class="contact-fields">
+		<label>
+			Your name
+			<input name="name" autocomplete="name" required />
+		</label>
+		<label>
+			Your email
+			<input name="email" type="email" autocomplete="email" required />
+		</label>
+	</div>
+	<label>
+		Subject
+		<input name="subject" required />
+	</label>
+	<label>
+		Message
+		<textarea name="message" rows="6" required></textarea>
+	</label>
+	<p class="contact-form-note">
+		This opens your default email app with your message ready to send. Add a recipient email to this component's
+		<code>recipient</code> prop to prefill it.
+	</p>
+	<button type="submit">Prepare message <span aria-hidden="true">↗</span></button>
+</form>
+
+<style>
+	.contact-form {
+		max-width: 760px;
+		display: grid;
+		gap: 1.2rem;
+	}
+
+	.contact-fields {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.2rem;
+	}
+
+	label {
+		display: grid;
+		gap: 0.55rem;
+		color: var(--page-ink);
+		font-size: 0.72rem;
+		font-weight: 600;
+	}
+
+	input,
+	textarea {
+		width: 100%;
+		padding: 0.85rem 0.9rem;
+		border: 1px solid var(--line);
+		border-radius: 0;
+		background: var(--surface);
+		color: var(--page-ink);
+		font: inherit;
+		font-size: 0.85rem;
+	}
+
+	textarea {
+		resize: vertical;
+	}
+
+	input:focus,
+	textarea:focus {
+		border-color: var(--accent-strong);
+		outline: 2px solid color-mix(in srgb, var(--accent-strong) 25%, transparent);
+	}
+
+	.contact-form-note {
+		margin: 0;
+		color: var(--muted-ink);
+		font-size: 0.72rem;
+		line-height: 1.7;
+	}
+
+	code {
+		font-size: 0.7rem;
+	}
+
+	button {
+		display: inline-flex;
+		width: fit-content;
+		min-height: 48px;
+		padding: 0.75rem 1rem;
+		align-items: center;
+		gap: 1.5rem;
+		border: 0;
+		background: var(--accent);
+		color: #35251d;
+		cursor: pointer;
+		font-size: 0.74rem;
+		font-weight: 700;
+	}
+
+	button:hover {
+		filter: brightness(1.06);
+	}
+
+	@media (max-width: 560px) {
+		.contact-fields {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
+
+<script>
+	const forms = document.querySelectorAll<HTMLFormElement>('[data-contact-form]');
+
+	forms.forEach((form) => {
+		form.addEventListener('submit', (event) => {
+			event.preventDefault();
+			const fields = new FormData(form);
+			const name = String(fields.get('name') ?? '');
+			const email = String(fields.get('email') ?? '');
+			const subject = String(fields.get('subject') ?? '');
+			const message = String(fields.get('message') ?? '');
+			const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+			const recipient = form.dataset.recipient ?? '';
+			const encodedRecipient = encodeURIComponent(recipient).replace(/%40/gi, '@');
+			const mailto = `mailto:${encodedRecipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+			window.location.href = mailto;
+		});
+	});
+</script>

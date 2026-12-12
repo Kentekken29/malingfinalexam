@@ -4,6 +4,7 @@ const navigation = [
 	{ label: 'Landmarks', href: '/landmarks' },
 	{ label: 'Festivals', href: '/festivals' },
 	{ label: 'Culture', href: '/culture' },
+	{ label: 'Contact', href: '/contact' },
 ];
 const currentPath = Astro.url.pathname;
 ---
@@ -25,6 +26,10 @@ const currentPath = Astro.url.pathname;
 				</a>
 			))}
 		</nav>
+		<button class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+			<span class="theme-icon" aria-hidden="true">◐</span>
+			<span class="theme-label">Dark mode</span>
+		</button>
 		<a class="header-cta" href="/landmarks">
 			Plan your visit <span aria-hidden="true">↗</span>
 		</a>
@@ -117,6 +122,27 @@ const currentPath = Astro.url.pathname;
 		transition: background 160ms ease, color 160ms ease;
 	}
 
+	.theme-toggle {
+		display: inline-flex;
+		padding: 0.6rem 0.25rem;
+		align-items: center;
+		gap: 0.4rem;
+		border: 0;
+		background: transparent;
+		color: #fff;
+		cursor: pointer;
+		font-size: 0.68rem;
+		white-space: nowrap;
+	}
+
+	.theme-toggle:hover {
+		color: #edbd6c;
+	}
+
+	.theme-icon {
+		font-size: 1rem;
+	}
+
 	.header-cta:hover {
 		background: #fff;
 		color: #3a291f;
@@ -137,6 +163,10 @@ const currentPath = Astro.url.pathname;
 		}
 
 		.header-cta {
+			display: none;
+		}
+
+		.theme-label {
 			display: none;
 		}
 	}
@@ -160,4 +190,30 @@ const currentPath = Astro.url.pathname;
 			font-size: 0.62rem;
 		}
 	}
+
+	@media (max-width: 360px) {
+		nav .nav-link[href='/contact'] {
+			display: none;
+		}
+	}
 </style>
+
+<script>
+	const themeButton = document.querySelector<HTMLButtonElement>('.theme-toggle');
+
+	if (themeButton) {
+		const updateThemeButton = () => {
+			const isDark = document.documentElement.classList.contains('dark');
+			themeButton.setAttribute('aria-pressed', String(isDark));
+			themeButton.querySelector('.theme-label')!.textContent = isDark ? 'Light mode' : 'Dark mode';
+			themeButton.querySelector('.theme-icon')!.textContent = isDark ? '☼' : '◐';
+		};
+
+		updateThemeButton();
+		themeButton.addEventListener('click', () => {
+			const isDark = document.documentElement.classList.toggle('dark');
+			localStorage.setItem('ilocos-theme', isDark ? 'dark' : 'light');
+			updateThemeButton();
+		});
+	}
+</script>
