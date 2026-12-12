@@ -24,6 +24,11 @@ export default defineConfig({
         access: 'secret',
         optional: true,
       }),
+      RESEND_FROM_EMAIL: envField.string({
+        context: 'server',
+        access: 'secret',
+        optional: true,
+      }),
     },
   },
 });

@@ -1,43 +1,130 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHeader from '../components/PageHeader.astro';
-import Section from '../components/Section.astro';
 ---
 
 <BaseLayout
 	title="Thank You | Laoag & Paoay Heritage Guide"
 	description="Your visitor inquiry has been sent to the Ilocos Norte Heritage Guide."
+	animations={false}
 >
-	<PageHeader
-		eyebrow="Message received"
-		title="Thank you"
-		accentTitle="for reaching out."
-		description="Your note has been sent. We appreciate you helping us make this visitor guide more useful."
-		image="https://upload.wikimedia.org/wikipedia/commons/9/92/4x4_riders_at_La_Paz_Sand_Dunes%2C_Laoag%2C_2015.jpg"
-		imageAlt="The open dunes of Laoag"
-	/>
-	<Section kicker="Keep exploring">
-		<h2 slot="title">The next story<br /><em>is waiting.</em></h2>
-		<p class="reveal">Browse the landmarks, festivals, and local culture while you plan your trip.</p>
-		<div class="thank-you-links">
-			<a href="/landmarks">Explore landmarks</a>
-			<a href="/festivals">See festivals</a>
-			<a href="/visit">Back to visitor guide</a>
+	<section class="thank-you-page" aria-labelledby="thank-you-title">
+		<div class="thank-you-card">
+			<div class="success-icon" aria-hidden="true">
+				<svg viewBox="0 0 24 24" fill="none">
+					<path d="m5 12.5 4.5 4.5L19 7" />
+				</svg>
+			</div>
+			<p class="status-label">Message sent</p>
+			<h1 id="thank-you-title">Thank you!</h1>
+			<p class="confirmation-copy">
+				Your message was sent to the Ilocos Norte visitor guide. We appreciate you helping us keep Laoag and Paoay travel information useful.
+			</p>
+			<a class="home-button" href="/">Back to home</a>
 		</div>
-	</Section>
+	</section>
 </BaseLayout>
 
 <style>
-	.thank-you-links {
-		display: flex;
-		gap: 1rem;
-		flex-wrap: wrap;
+	.thank-you-page {
+		display: grid;
+		min-height: 100svh;
+		padding: 7rem 1.5rem 4rem;
+		place-items: center;
+		background: #241a15;
+		color: #f2e7d2;
 	}
 
-	.thank-you-links a {
-		padding: 0.8rem 1rem;
-		border: 1px solid var(--line);
-		color: var(--accent-strong);
+	.thank-you-card {
+		display: flex;
+		width: min(100%, 900px);
+		min-height: 510px;
+		padding: clamp(2.5rem, 7vw, 5rem);
+		align-items: center;
+		justify-content: center;
+		flex-direction: column;
+		border: 1px solid #66503e;
+		border-radius: 2rem;
+		background: #2f231c;
+		text-align: center;
+	}
+
+	.success-icon {
+		display: grid;
+		width: 76px;
+		height: 76px;
+		margin-bottom: 2rem;
+		place-items: center;
+		border-radius: 50%;
+		background: #1d1714;
+		color: #e3b457;
+	}
+
+	.success-icon svg {
+		width: 38px;
+		height: 38px;
+		stroke: currentColor;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		stroke-width: 2.5;
+	}
+
+	.status-label {
+		margin: 0;
+		color: #d77a56;
 		font-size: 0.75rem;
+		font-weight: 700;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+	}
+
+	h1 {
+		margin: 1.3rem 0 0.8rem;
+		font-family: var(--font-display);
+		font-size: clamp(3rem, 7vw, 4.5rem);
+		font-weight: 600;
+		letter-spacing: -0.05em;
+		line-height: 1;
+	}
+
+	.confirmation-copy {
+		max-width: 570px;
+		margin: 0;
+		color: #c4b39b;
+		font-size: 1rem;
+		line-height: 1.8;
+	}
+
+	.home-button {
+		display: inline-flex;
+		min-height: 52px;
+		margin-top: 2rem;
+		padding: 0 1.6rem;
+		align-items: center;
+		justify-content: center;
+		border-radius: 999px;
+		background: #d7a244;
+		color: #35251d;
+		font-size: 0.82rem;
+		font-weight: 700;
+	}
+
+	.home-button:focus-visible {
+		outline-color: #e3b457;
+	}
+
+	@media (max-width: 600px) {
+		.thank-you-page {
+			padding-inline: 1rem;
+		}
+
+		.thank-you-card {
+			min-height: 440px;
+			padding: 2.5rem 1.5rem;
+			border-radius: 1.25rem;
+		}
+
+		.confirmation-copy {
+			font-size: 0.9rem;
+		}
 	}
 </style>

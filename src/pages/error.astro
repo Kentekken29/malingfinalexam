@@ -2,6 +2,18 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Section from '../components/Section.astro';
+
+export const prerender = false;
+
+const reason = Astro.url.searchParams.get('reason');
+const errorMessage =
+	reason === 'configuration'
+		? 'The contact form needs RESEND_API_KEY and CONTACT_TO_EMAIL in your local .env file and Vercel settings.'
+		: reason === 'sender'
+			? 'Resend rejected the sender or recipient. The onboarding sender can only deliver to your Resend account email. To reach other inboxes, verify a domain in Resend and set RESEND_FROM_EMAIL.'
+			: reason === 'delivery'
+				? 'We could not connect to Resend. Check your API key and server connection, then try again.'
+				: 'Check that your name, email, and message are valid, then try again.';
 ---
 
 <BaseLayout
@@ -12,13 +24,13 @@ import Section from '../components/Section.astro';
 		eyebrow="Let’s try that again"
 		title="Message"
 		accentTitle="not sent."
-		description="Something went wrong while sending your message. Please try again."
+		description={errorMessage}
 		image="https://upload.wikimedia.org/wikipedia/commons/9/92/4x4_riders_at_La_Paz_Sand_Dunes%2C_Laoag%2C_2015.jpg"
 		imageAlt="The open dunes of Laoag"
 	/>
 	<Section kicker="Need a hand?">
 		<h2 slot="title">Back to the<br /><em>visitor guide.</em></h2>
-		<p class="reveal">Check the required fields and try again. If the problem continues, contact the site owner.</p>
+		<p class="reveal">Your message was not sent. Use the guidance above, then return to the visitor inquiry form to try again.</p>
 		<a class="retry-link" href="/visit#visitor-inquiry">Return to the inquiry form</a>
 	</Section>
 </BaseLayout>
