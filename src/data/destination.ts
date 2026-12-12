@@ -151,6 +151,16 @@ export const featuredHighlights = [
 	festivals[0],
 ];
 
+const homeGallerySlugs = new Set([
+	'sinking-bell-tower',
+	'malacanang-of-the-north',
+	'cape-bojeador-lighthouse',
+]);
+
+export const homeGallery = landmarks.filter((landmark) =>
+	homeGallerySlugs.has(landmark.slug),
+);
+
 export const festivalVisitorEtiquette = [
 	'Ask permission before photographing performers, vendors, or community members.',
 	'Follow instructions from event marshals and respect barriers, procession routes, and sacred spaces.',

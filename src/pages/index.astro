@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HighlightGrid from '../components/HighlightGrid.astro';
-import { featuredHighlights } from '../data/destination';
+import { featuredHighlights, homeGallery } from '../data/destination';
 ---
 
 <BaseLayout>
@@ -45,6 +45,29 @@ import { featuredHighlights } from '../data/destination';
 		</div>
 		<div class="intro-stamp reveal" aria-hidden="true">
 			<span>Ilocos</span><strong>Norte</strong><span>Philippines</span>
+		</div>
+	</section>
+
+	<section class="home-moments section-wrap" aria-labelledby="moments-title">
+		<div class="moments-heading reveal">
+			<div>
+				<p class="section-kicker">Beyond the first impression</p>
+				<h2 id="moments-title">See the north<br /><em>from another angle.</em></h2>
+			</div>
+			<p>Stone towers, lakeside stories, and a lighthouse above the coast—each place has its own view of Ilocos Norte.</p>
+		</div>
+		<div class="moments-grid">
+			{homeGallery.map((place, index) => (
+				<a class="moment-card reveal" href={`/landmarks#${place.slug}`}>
+					<img src={place.image} alt={place.imageAlt} loading="lazy" decoding="async" />
+					<span class="moment-shade" aria-hidden="true"></span>
+					<span class="moment-copy">
+						<span class="moment-number">{String(index + 1).padStart(2, '0')}</span>
+						<span class="moment-location">{place.location}</span>
+						<h3>{place.title}</h3>
+					</span>
+				</a>
+			))}
 		</div>
 	</section>
 
@@ -290,6 +313,100 @@ import { featuredHighlights } from '../data/destination';
 		text-transform: none;
 	}
 
+	.home-moments {
+		padding-block: 1rem 7rem;
+	}
+
+	.moments-heading {
+		display: flex;
+		margin-bottom: 2rem;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 2rem;
+	}
+
+	.moments-heading h2 {
+		margin-bottom: 0;
+		font-size: clamp(2.5rem, 4.5vw, 4.3rem);
+	}
+
+	.moments-heading > p {
+		max-width: 350px;
+		margin: 0 0 0.5rem;
+		color: var(--muted-ink);
+		font-size: 0.82rem;
+		line-height: 1.8;
+	}
+
+	.moments-grid {
+		display: grid;
+		grid-template-columns: 1.1fr 0.9fr 0.9fr;
+		gap: 1rem;
+	}
+
+	.moment-card {
+		position: relative;
+		display: block;
+		min-width: 0;
+		height: clamp(300px, 34vw, 440px);
+		overflow: hidden;
+		background: var(--surface-soft);
+		color: #fff;
+	}
+
+	.moment-card img,
+	.moment-shade {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+	}
+
+	.moment-card img {
+		object-fit: cover;
+		transition: transform 500ms ease;
+	}
+
+	.moment-card:hover img {
+		transform: scale(1.04);
+	}
+
+	.moment-shade {
+		background: linear-gradient(0deg, rgb(36 26 21 / 84%), transparent 58%);
+	}
+
+	.moment-copy {
+		position: absolute;
+		right: 1.4rem;
+		bottom: 1.4rem;
+		left: 1.4rem;
+		display: grid;
+		grid-template-columns: auto 1fr;
+		align-items: baseline;
+		gap: 0.5rem 0.75rem;
+	}
+
+	.moment-number {
+		color: #edbd6c;
+		font-size: 0.65rem;
+		letter-spacing: 0.08em;
+	}
+
+	.moment-location {
+		font-size: 0.62rem;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+	}
+
+	.moment-copy h3 {
+		margin: 0;
+		grid-column: 1 / -1;
+		font-family: var(--font-display);
+		font-size: clamp(1.35rem, 2.2vw, 2rem);
+		font-weight: 500;
+		line-height: 1.1;
+	}
+
 	.highlights {
 		padding-block: 6rem 8rem;
 		border-top: 1px solid #d8c8aa;
@@ -428,6 +545,23 @@ import { featuredHighlights } from '../data/destination';
 			display: none;
 		}
 
+		.home-moments {
+			padding-block: 0 5rem;
+		}
+
+		.moments-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.moment-card:first-child {
+			height: 340px;
+			grid-column: 1 / -1;
+		}
+
+		.moment-card:not(:first-child) {
+			height: 280px;
+		}
+
 		.highlights {
 			padding-block: 4rem 5rem;
 		}
@@ -454,6 +588,26 @@ import { featuredHighlights } from '../data/destination';
 		.section-heading {
 			align-items: flex-start;
 			flex-direction: column;
+		}
+
+		.moments-heading {
+			align-items: flex-start;
+			flex-direction: column;
+			gap: 1rem;
+		}
+
+		.moments-heading > p {
+			max-width: 100%;
+		}
+
+		.moments-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.moment-card:first-child,
+		.moment-card:not(:first-child) {
+			height: 280px;
+			grid-column: auto;
 		}
 
 		.hero-index {
