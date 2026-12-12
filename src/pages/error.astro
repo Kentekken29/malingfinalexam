@@ -2,18 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Section from '../components/Section.astro';
-
-export const prerender = false;
-
-const reason = Astro.url.searchParams.get('reason');
-const message =
-	reason === 'configuration'
-		? 'The inquiry form is not configured yet. Please try again later or contact the site owner.'
-		: reason === 'delivery'
-			? 'We could not deliver your message just now. Please try again later.'
-			: reason === 'spam'
-				? 'The form could not be accepted. Please return and try again.'
-				: 'Please check the form details and try submitting again.';
 ---
 
 <BaseLayout
@@ -24,7 +12,7 @@ const message =
 		eyebrow="Let’s try that again"
 		title="Message"
 		accentTitle="not sent."
-		description={message}
+		description="Something went wrong while sending your message. Please try again."
 		image="https://upload.wikimedia.org/wikipedia/commons/9/92/4x4_riders_at_La_Paz_Sand_Dunes%2C_Laoag%2C_2015.jpg"
 		imageAlt="The open dunes of Laoag"
 	/>

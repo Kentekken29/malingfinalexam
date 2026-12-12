@@ -36,6 +36,5 @@ The `/visit` form posts to the server-rendered `/api/contact` endpoint and sends
 
 - `RESEND_API_KEY` — a private Resend API key
 - `CONTACT_TO_EMAIL` — the inbox that receives inquiries
-- `RESEND_FROM_EMAIL` — a sender address on a domain verified with Resend
 
-These are server-only secrets. Never prefix them with `PUBLIC_` or commit `.env`. Add the same variables under the Vercel project's Environment Variables for each deployment environment. The form redirects to `/thanks` after delivery and `/error` when input, configuration, or delivery fails. The Vercel adapter keeps the main pages statically generated while serving the API endpoint on demand.
+These are server-only secrets. Never prefix them with `PUBLIC_` or commit `.env`. Add the same variables under the Vercel project's Environment Variables for each deployment environment. The form uses Resend's onboarding sender for testing and redirects to `/thanks` after delivery or when the honeypot is filled. Invalid input, configuration, or delivery failures redirect to `/error`. The Vercel adapter keeps the main pages statically generated while serving the API endpoint on demand.

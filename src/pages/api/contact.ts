@@ -1,6 +1,6 @@
 import { Resend } from 'resend';
 import type { APIRoute } from 'astro';
-import { CONTACT_TO_EMAIL, RESEND_API_KEY, RESEND_FROM_EMAIL } from 'astro:env/server';
+import { CONTACT_TO_EMAIL, RESEND_API_KEY } from 'astro:env/server';
 
 export const prerender = false;
 
@@ -10,7 +10,7 @@ const redirect = (path: string) =>
 		headers: { Location: path },
 	});
 
-const errorRedirect = (reason: string) => redirect(`/error?reason=${reason}`);
+const errorRedirect = () => redirect('/error');
 
 const getTextField = (formData: FormData, name: string) => {
 	const value = formData.get(name);
@@ -23,16 +23,16 @@ export const POST: APIRoute = async ({ request }) => {
 	try {
 		formData = await request.formData();
 	} catch {
-		return errorRedirect('invalid');
+		console.error('Contact form request did not contain valid form data.');
+		return errorRedirect();
 	}
 
-	if (getTextField(formData, 'company')) {
-		return errorRedirect('spam');
+	if (getTextField(formData, 'website')) {
+		return redirect('/thanks');
 	}
 
 	const name = getTextField(formData, 'name');
 	const email = getTextField(formData, 'email');
-	const subject = getTextField(formData, 'subject').replace(/[\r\n]+/g, ' ');
 	const message = getTextField(formData, 'message');
 
 	if (
@@ -41,37 +41,38 @@ export const POST: APIRoute = async ({ request }) => {
 		!email ||
 		email.length > 254 ||
 		!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
-		!subject ||
-		subject.length > 150 ||
 		!message ||
-		message.length > 5000
+		message.length > 2000
 	) {
-		return errorRedirect('invalid');
+		return errorRedirect();
 	}
 
-	if (!RESEND_API_KEY || !CONTACT_TO_EMAIL || !RESEND_FROM_EMAIL) {
-		console.error('Contact form is unavailable: Resend environment variables are not configured.');
-		return errorRedirect('configuration');
+	if (!RESEND_API_KEY || !CONTACT_TO_EMAIL) {
+		console.error('Contact form is unavailable: RESEND_API_KEY or CONTACT_TO_EMAIL is not configured.');
+		return errorRedirect();
 	}
 
 	const resend = new Resend(RESEND_API_KEY);
 
 	try {
 		const { error } = await resend.emails.send({
-			from: RESEND_FROM_EMAIL,
+			from: 'Ilocos Norte Visitor Guide <onboarding@resend.dev>',
 			to: [CONTACT_TO_EMAIL],
 			replyTo: email,
-			subject,
+			subject: 'New message from the Ilocos Norte visitor guide',
 			text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
 		});
 
 		if (error) {
-			console.error('Resend rejected a visitor inquiry.');
-			return errorRedirect('delivery');
+			console.error('Resend rejected a visitor inquiry:', error.message);
+			return errorRedirect();
 		}
-	} catch {
-		console.error('Resend request failed while sending a visitor inquiry.');
-		return errorRedirect('delivery');
+	} catch (error) {
+		console.error(
+			'Resend request failed while sending a visitor inquiry:',
+			error instanceof Error ? error.message : 'Unknown error',
+		);
+		return errorRedirect();
 	}
 
 	return redirect('/thanks');
