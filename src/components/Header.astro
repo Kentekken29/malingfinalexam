@@ -1,0 +1,163 @@
+---
+const navigation = [
+	{ label: 'Home', href: '/' },
+	{ label: 'Landmarks', href: '/landmarks' },
+	{ label: 'Festivals', href: '/festivals' },
+	{ label: 'Culture', href: '/culture' },
+];
+const currentPath = Astro.url.pathname;
+---
+
+<header class="site-header">
+	<div class="header-inner">
+		<a class="brand" href="/" aria-label="Ilocos Norte, home">
+			<span class="brand-mark" aria-hidden="true">I</span>
+			<span>ilocos norte<span class="brand-period">.</span></span>
+		</a>
+		<nav aria-label="Main navigation">
+			{navigation.map((item) => (
+				<a
+					href={item.href}
+					class:list={['nav-link', { 'is-active': currentPath === item.href }]}
+					aria-current={currentPath === item.href ? 'page' : undefined}
+				>
+					{item.label}
+				</a>
+			))}
+		</nav>
+		<a class="header-cta" href="/landmarks">
+			Plan your visit <span aria-hidden="true">↗</span>
+		</a>
+	</div>
+</header>
+
+<style>
+	.site-header {
+		position: absolute;
+		z-index: 5;
+		top: 0;
+		left: 0;
+		width: 100%;
+		color: #fff;
+	}
+
+	.header-inner {
+		display: flex;
+		width: min(100% - 3rem, 1280px);
+		height: 88px;
+		margin-inline: auto;
+		align-items: center;
+		justify-content: space-between;
+		border-bottom: 1px solid rgb(255 255 255 / 22%);
+	}
+
+	.brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.65rem;
+		font-family: var(--font-display);
+		font-size: 1.2rem;
+		font-weight: 700;
+		letter-spacing: -0.06em;
+	}
+
+	.brand-mark {
+		display: grid;
+		width: 30px;
+		height: 30px;
+		place-items: center;
+		border: 1px solid rgb(255 255 255 / 65%);
+		border-radius: 50%;
+		font-family: var(--font-body);
+		font-size: 0.8rem;
+		font-weight: 500;
+		letter-spacing: 0;
+	}
+
+	.brand-period {
+		color: #d7a244;
+	}
+
+	nav {
+		display: flex;
+		gap: clamp(1.25rem, 3vw, 2.75rem);
+	}
+
+	.nav-link {
+		position: relative;
+		padding-block: 0.6rem;
+		color: rgb(255 255 255 / 78%);
+		font-size: 0.78rem;
+		transition: color 160ms ease;
+	}
+
+	.nav-link:hover,
+	.nav-link.is-active {
+		color: #fff;
+	}
+
+	.nav-link.is-active::after {
+		position: absolute;
+		right: 0;
+		bottom: 0;
+		left: 0;
+		height: 1px;
+		background: #d7a244;
+		content: '';
+	}
+
+	.header-cta {
+		display: inline-flex;
+		align-items: center;
+		gap: 1.1rem;
+		padding: 0.75rem 1rem;
+		border: 1px solid rgb(255 255 255 / 45%);
+		border-radius: 2px;
+		font-size: 0.72rem;
+		transition: background 160ms ease, color 160ms ease;
+	}
+
+	.header-cta:hover {
+		background: #fff;
+		color: #3a291f;
+	}
+
+	@media (max-width: 700px) {
+		.header-inner {
+			width: min(100% - 2rem, 1280px);
+			height: 74px;
+		}
+
+		nav {
+			gap: 0.85rem;
+		}
+
+		.nav-link {
+			font-size: 0.68rem;
+		}
+
+		.header-cta {
+			display: none;
+		}
+	}
+
+	@media (max-width: 430px) {
+		.brand {
+			gap: 0.4rem;
+			font-size: 1rem;
+		}
+
+		.brand-mark {
+			width: 26px;
+			height: 26px;
+		}
+
+		nav {
+			gap: 0.6rem;
+		}
+
+		.nav-link {
+			font-size: 0.62rem;
+		}
+	}
+</style>

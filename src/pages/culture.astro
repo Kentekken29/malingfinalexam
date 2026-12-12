@@ -1,0 +1,275 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+	title="Ilocano Culture & Local Life | Laoag & Paoay Heritage Guide"
+	description="Discover Ilocano food, inabel weaving, local celebrations, and everyday life in Laoag and Paoay."
+>
+	<section class="page-hero">
+		<div class="page-hero-content">
+			<p class="eyebrow">A province with many stories <span></span> Laoag & Paoay</p>
+			<h1>Feel the place<br /><em>behind the landmarks.</em></h1>
+			<p>Meet Ilocos Norte through its language, craft, food, and traditions.</p>
+		</div>
+		<a
+			class="page-hero-credit"
+			href="https://commons.wikimedia.org/wiki/File:4x4_riders_at_La_Paz_Sand_Dunes,_Laoag,_2015.jpg"
+			target="_blank"
+			rel="noreferrer"
+		>
+			La Paz Sand Dunes photo: Luzviminda7641 · CC0
+		</a>
+	</section>
+	<section class="culture-intro">
+		<div class="culture-side"><span>01</span> ROOTED IN ILOCOS</div>
+		<div class="culture-copy">
+			<p class="section-kicker">A little context, a little curiosity</p>
+			<h2>Deep roots.<br /><em>Warm welcomes.</em></h2>
+			<p class="lead">
+				Ilocano culture is carried in its language, family traditions, and close
+				connection to the land and sea.
+			</p>
+			<p>
+				In Laoag and Paoay, heritage is more than grand architecture. It lives on
+				in handwoven inabel, recipes shared around the table, and community
+				celebrations that bring neighbors together. Take time to listen, ask, and
+				learn from the people who call this place home.
+			</p>
+		</div>
+	</section>
+	<section class="culture-feature">
+		<div class="culture-photo" role="img" aria-label="A table set with local food to share"></div>
+		<div class="feature-copy">
+			<p class="section-kicker">Best enjoyed together</p>
+			<h2>Pull up a chair.<br /><em>Taste Ilocos.</em></h2>
+			<p>
+				Try a crisp Ilocos empanada or savory bagnet, then look for local produce
+				and home-style dishes. Inabel weaving is another proud tradition—visit a
+				local maker to see the craft and support it directly.
+			</p>
+			<a href="/festivals">Meet the celebrations <span aria-hidden="true">↗</span></a>
+		</div>
+	</section>
+	<section class="culture-note">
+		<p class="section-kicker">Travel gently</p>
+		<h2>Be a good guest.<br /><em>Carry the stories well.</em></h2>
+		<p>Ask before photographing people, support local makers, and follow community guidance at churches, museums, and cultural events.</p>
+		<a href="/landmarks">Explore Ilocos Norte <span aria-hidden="true">↗</span></a>
+	</section>
+</BaseLayout>
+
+<style>
+	.page-hero {
+		position: relative;
+		display: flex;
+		min-height: 590px;
+		align-items: flex-end;
+		background-image: linear-gradient(90deg, rgb(36 26 21 / 78%), rgb(36 26 21 / 12%)),
+			url('https://upload.wikimedia.org/wikipedia/commons/9/92/4x4_riders_at_La_Paz_Sand_Dunes%2C_Laoag%2C_2015.jpg');
+		background-position: center 55%;
+		background-size: cover;
+		color: #fff;
+	}
+
+	.page-hero-content {
+		width: min(100% - 3rem, 1280px);
+		margin: 0 auto 5rem;
+	}
+
+	.page-hero-credit {
+		position: absolute;
+		right: max(1rem, calc((100% - 1280px) / 2));
+		bottom: 1.25rem;
+		color: rgb(255 255 255 / 80%);
+		font-size: 0.65rem;
+	}
+
+	.eyebrow,
+	.section-kicker {
+		margin: 0;
+		font-size: 0.68rem;
+		font-weight: 600;
+		letter-spacing: 0.15em;
+		text-transform: uppercase;
+	}
+
+	.eyebrow {
+		display: flex;
+		align-items: center;
+		gap: 0.7rem;
+		color: rgb(255 255 255 / 82%);
+	}
+
+	.eyebrow span {
+		width: 25px;
+		height: 1px;
+		background: #d7a244;
+	}
+
+	h1,
+	h2 {
+		font-family: var(--font-display);
+		font-weight: 500;
+		letter-spacing: -0.055em;
+	}
+
+	h1 {
+		margin: 1.5rem 0 0.8rem;
+		font-size: clamp(3.8rem, 8vw, 7.2rem);
+		line-height: 0.96;
+	}
+
+	h1 em {
+		color: #d7a244;
+		font-weight: 500;
+	}
+
+	.page-hero-content > p:last-child {
+		color: rgb(255 255 255 / 85%);
+		font-size: 0.9rem;
+	}
+
+	.culture-intro {
+		display: grid;
+		width: min(100% - 3rem, 1120px);
+		margin-inline: auto;
+		padding-block: 8rem;
+		grid-template-columns: 170px 1fr;
+		gap: 3rem;
+	}
+
+	.culture-side {
+		display: flex;
+		gap: 0.75rem;
+		color: #82664f;
+		font-size: 0.62rem;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+	}
+
+	.culture-side span {
+		color: #a64f32;
+	}
+
+	.section-kicker {
+		color: #82664f;
+	}
+
+	h2 {
+		margin: 1rem 0;
+		font-size: clamp(2.9rem, 5.6vw, 5.5rem);
+		line-height: 1.02;
+	}
+
+	h2 em {
+		color: #8c5136;
+		font-weight: 500;
+	}
+
+	.culture-copy {
+		max-width: 740px;
+	}
+
+	.culture-copy p:not(.section-kicker),
+	.feature-copy > p:not(.section-kicker),
+	.culture-note > p:not(.section-kicker) {
+		color: #746456;
+		font-size: 0.84rem;
+		line-height: 1.9;
+	}
+
+	.culture-copy .lead {
+		max-width: 640px;
+		color: #35251d !important;
+		font-family: var(--font-display);
+		font-size: 1.2rem !important;
+		line-height: 1.7 !important;
+	}
+
+	.culture-feature {
+		display: grid;
+		min-height: 520px;
+		background: #e7d8bd;
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.culture-photo {
+		min-height: 420px;
+		background-image: url('https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1400&q=85');
+		background-position: center;
+		background-size: cover;
+	}
+
+	.feature-copy {
+		display: flex;
+		max-width: 650px;
+		padding: 5rem clamp(2rem, 7vw, 7rem);
+		justify-content: center;
+		flex-direction: column;
+	}
+
+	.feature-copy h2 {
+		font-size: clamp(2.6rem, 4.5vw, 4.5rem);
+	}
+
+	.feature-copy a,
+	.culture-note a {
+		display: inline-flex;
+		width: fit-content;
+		margin-top: 1rem;
+		align-items: center;
+		gap: 1rem;
+		color: #8c5136;
+		font-size: 0.74rem;
+		font-weight: 600;
+	}
+
+	.culture-note {
+		padding: 7rem 1.5rem;
+		text-align: center;
+	}
+
+	.culture-note > p:not(.section-kicker) {
+		max-width: 530px;
+		margin: 1rem auto;
+	}
+
+	.culture-note a {
+		margin-inline: auto;
+	}
+
+	@media (max-width: 700px) {
+		.page-hero {
+			min-height: 510px;
+		}
+
+		.page-hero-content {
+			width: min(100% - 2rem, 1280px);
+			margin-bottom: 3.5rem;
+		}
+
+		.culture-intro {
+			width: min(100% - 2rem, 1120px);
+			padding-block: 5rem;
+			grid-template-columns: 1fr;
+			gap: 1.5rem;
+		}
+
+		.culture-feature {
+			grid-template-columns: 1fr;
+		}
+
+		.culture-photo {
+			min-height: 320px;
+		}
+
+		.feature-copy {
+			padding: 3rem 1.5rem 4rem;
+		}
+
+		.culture-note {
+			padding-block: 5rem;
+		}
+	}
+</style>

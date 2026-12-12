@@ -1,0 +1,125 @@
+export type Highlight = {
+	title: string;
+	slug: string;
+	category: 'Landmark' | 'Festival';
+	location: string;
+	description: string;
+	image: string;
+	imageAlt: string;
+	imageCredit?: string;
+	imageSource?: string;
+};
+
+export const landmarks: Highlight[] = [
+	{
+		title: 'Paoay Church',
+		slug: 'paoay-church',
+		category: 'Landmark',
+		location: 'Paoay, Ilocos Norte',
+		description:
+			'A UNESCO-listed Baroque church, celebrated for its massive buttresses and earthquake-resilient design.',
+		image:
+			'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Paoay_Church_Ilocos_Norte_Philippines.jpg/1280px-Paoay_Church_Ilocos_Norte_Philippines.jpg',
+		imageAlt: 'Paoay Church with its massive earthquake-resistant buttresses',
+		imageCredit: 'Philip Nalangan · CC BY 4.0',
+		imageSource: 'https://commons.wikimedia.org/wiki/File:Paoay_Church_Ilocos_Norte_Philippines.jpg',
+	},
+	{
+		title: 'Sinking Bell Tower',
+		slug: 'sinking-bell-tower',
+		category: 'Landmark',
+		location: 'Laoag City, Ilocos Norte',
+		description:
+			'Laoag’s centuries-old bell tower is known for gradually settling into the soft ground beneath it.',
+		image:
+			'https://upload.wikimedia.org/wikipedia/commons/b/be/Laoag_Sinking_Bell_Tower.jpg',
+		imageAlt: 'The Sinking Bell Tower of Laoag',
+		imageCredit: 'Nasugbu batangas and Jayzl Nebre-Villafania · CC BY 3.0',
+		imageSource: 'https://commons.wikimedia.org/wiki/File:Laoag_Sinking_Bell_Tower.jpg',
+	},
+	{
+		title: 'Malacañang of the North',
+		slug: 'malacanang-of-the-north',
+		category: 'Landmark',
+		location: 'Paoay, Ilocos Norte',
+		description:
+			'A lakeside heritage house overlooking Paoay Lake, now open as a museum of regional history.',
+		image:
+			'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Malaca%C3%B1ang_of_the_North%2C_Paoay%2C_Ilocos_Norte%2C_Apr_2025_%283%29.jpg/1280px-Malaca%C3%B1ang_of_the_North%2C_Paoay%2C_Ilocos_Norte%2C_Apr_2025_%283%29.jpg',
+		imageAlt: 'Elegant heritage house beside a calm lake',
+		imageCredit: 'Ralff Nestor Nacor · CC BY-SA 4.0',
+		imageSource:
+			'https://commons.wikimedia.org/wiki/File:Malaca%C3%B1ang_of_the_North,_Paoay,_Ilocos_Norte,_Apr_2025_(3).jpg',
+	},
+	{
+		title: 'La Paz Sand Dunes',
+		slug: 'la-paz-sand-dunes',
+		category: 'Landmark',
+		location: 'La Paz, Laoag City',
+		description:
+			'Explore a sweeping coastal landscape of golden dunes, open sky, and adventurous local trails.',
+		image:
+			'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/4x4_riders_at_La_Paz_Sand_Dunes%2C_Laoag%2C_2015.jpg/1280px-4x4_riders_at_La_Paz_Sand_Dunes%2C_Laoag%2C_2015.jpg',
+		imageAlt: 'Visitors riding across La Paz Sand Dunes in Laoag',
+		imageCredit: 'Luzviminda7641 · CC0',
+		imageSource:
+			'https://commons.wikimedia.org/wiki/File:4x4_riders_at_La_Paz_Sand_Dunes,_Laoag,_2015.jpg',
+	},
+];
+
+export const festivals: Highlight[] = [
+	{
+		title: 'Pamulinawen Festival',
+		slug: 'pamulinawen-festival',
+		category: 'Festival',
+		location: 'Laoag City, Ilocos Norte',
+		description:
+			'Laoag’s annual city celebration brings street dancing, music, and Ilocano pride into the streets.',
+		image:
+			'https://upload.wikimedia.org/wikipedia/commons/2/2b/Traditional_dance_during_pamulinawen.jpg',
+		imageAlt: 'Traditional dance during the Pamulinawen grand parade in Laoag',
+		imageCredit: 'Cloverfly09 · CC BY-SA 4.0',
+		imageSource: 'https://commons.wikimedia.org/wiki/File:Traditional_dance_during_pamulinawen.jpg',
+	},
+	{
+		title: 'Guling-Guling Festival',
+		slug: 'guling-guling-festival',
+		category: 'Festival',
+		location: 'Paoay, Ilocos Norte',
+		description:
+			'A lively pre-Lenten tradition in Paoay, bringing the community together through local customs, dancing, and food.',
+		image:
+			'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1200&q=85',
+		imageAlt: 'Community gathering at an outdoor music and dance festival',
+	},
+	{
+		title: 'Tan-ok ni Ilocano Festival',
+		slug: 'tan-ok-ni-ilocano-festival',
+		category: 'Festival',
+		location: 'Laoag City, Ilocos Norte',
+		description:
+			'A provincial festival of festivals, bringing Ilocos Norte communities together to share Ilocano dance, music, and traditions.',
+		image:
+			'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=85',
+		imageAlt: 'Performers and audience gathered for a lively cultural celebration',
+	},
+	{
+		title: 'Empanada Festival',
+		slug: 'empanada-festival',
+		category: 'Festival',
+		location: 'Batac City, Ilocos Norte',
+		description:
+			'Celebrate Batac’s signature empanada with local food, community festivities, and a taste of Ilocano pride.',
+		image:
+			'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Empanada_Festival%2C_Batac%2C_Ilocos_Norte.jpg/1280px-Empanada_Festival%2C_Batac%2C_Ilocos_Norte.jpg',
+		imageAlt: 'Crowds gathered at the Empanada Festival in Batac',
+		imageCredit: 'Ralff Nestor Nacor · CC BY-SA 4.0',
+		imageSource: 'https://commons.wikimedia.org/wiki/File:Empanada_Festival,_Batac,_Ilocos_Norte.jpg',
+	},
+];
+
+export const featuredHighlights = [
+	landmarks[0],
+	landmarks[3],
+	festivals[0],
+];

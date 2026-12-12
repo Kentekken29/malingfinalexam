@@ -1,0 +1,74 @@
+<footer class="site-footer">
+	<div class="footer-inner">
+		<a class="footer-brand" href="/">ilocos norte<span>.</span></a>
+		<p>Stone, sand, and stories from the north.</p>
+		<div class="footer-links">
+			<a href="/landmarks">Landmarks</a>
+			<a href="/festivals">Festivals</a>
+			<a href="/culture">Culture</a>
+		</div>
+		<span class="copyright">© {new Date().getFullYear()} Ilocos Norte Heritage Guide</span>
+	</div>
+</footer>
+
+<style>
+	.site-footer {
+		background: #35251d;
+		color: #f2e7d2;
+	}
+
+	.footer-inner {
+		display: flex;
+		width: min(100% - 3rem, 1280px);
+		min-height: 120px;
+		margin-inline: auto;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.5rem;
+	}
+
+	.footer-brand {
+		font-family: var(--font-display);
+		font-size: 1.3rem;
+		font-weight: 700;
+		letter-spacing: -0.06em;
+	}
+
+	.footer-brand span {
+		color: #d7a244;
+	}
+
+	.footer-inner p,
+	.copyright {
+		color: rgb(242 231 210 / 66%);
+		font-size: 0.72rem;
+	}
+
+	.footer-links {
+		display: flex;
+		gap: 1.25rem;
+		font-size: 0.72rem;
+	}
+
+	.footer-links a:hover {
+		color: #d7a244;
+	}
+
+	@media (max-width: 760px) {
+		.footer-inner {
+			width: min(100% - 2rem, 1280px);
+			padding-block: 2rem;
+			flex-wrap: wrap;
+		}
+
+		.footer-inner p {
+			order: 1;
+			width: 100%;
+			margin: 0;
+		}
+
+		.copyright {
+			width: 100%;
+		}
+	}
+</style>

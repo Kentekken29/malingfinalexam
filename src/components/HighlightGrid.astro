@@ -1,0 +1,155 @@
+---
+import type { Highlight } from '../data/destination';
+
+interface Props {
+	items: Highlight[];
+	linkPrefix?: string;
+}
+
+const { items, linkPrefix } = Astro.props;
+---
+
+<div class="highlight-grid">
+	{items.map((item) => (
+		<article class="highlight-card" id={linkPrefix ? item.slug : undefined}>
+			<div class="card-image-link">
+				<img src={item.image} alt={item.imageAlt} loading="lazy" />
+				<span class="card-category">{item.category}</span>
+				{item.imageCredit && item.imageSource && (
+					<a class="photo-credit" href={item.imageSource} target="_blank" rel="noreferrer">
+						{item.imageCredit}
+					</a>
+				)}
+			</div>
+			<div class="card-copy">
+				<p class="card-location">{item.location}</p>
+				<h3>{item.title}</h3>
+				<p class="card-description">{item.description}</p>
+				<a
+					class="card-link"
+					href={`/${linkPrefix ?? (item.category === 'Festival' ? 'festivals' : 'landmarks')}#${item.slug}`}
+				>
+					Discover more <span aria-hidden="true">↗</span>
+				</a>
+			</div>
+		</article>
+	))}
+</div>
+
+<style>
+	.highlight-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.25rem;
+	}
+
+	.highlight-card {
+		min-width: 0;
+		background: #fbf7ef;
+	}
+
+	.card-image-link {
+		position: relative;
+		display: block;
+		height: clamp(210px, 25vw, 320px);
+		overflow: hidden;
+		background: #e8d5b5;
+	}
+
+	.card-image-link img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 500ms ease;
+	}
+
+	.highlight-card:hover .card-image-link img {
+		transform: scale(1.04);
+	}
+
+	.card-category {
+		position: absolute;
+		top: 1rem;
+		left: 1rem;
+		padding: 0.45rem 0.65rem;
+		background: #f2e7d2;
+		color: #35251d;
+		font-size: 0.62rem;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+	}
+
+	.photo-credit {
+		position: absolute;
+		right: 0.6rem;
+		bottom: 0.6rem;
+		max-width: calc(100% - 1.2rem);
+		padding: 0.35rem 0.5rem;
+		background: rgb(53 37 29 / 82%);
+		color: #fbf7ef;
+		font-size: 0.62rem;
+		line-height: 1.3;
+	}
+
+	.photo-credit:hover {
+		background: #35251d;
+	}
+
+	.card-copy {
+		padding: 1.35rem 1.35rem 1.5rem;
+	}
+
+	.card-location {
+		margin: 0 0 0.7rem;
+		color: #82664f;
+		font-size: 0.65rem;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+	}
+
+	h3 {
+		margin: 0;
+		font-family: var(--font-display);
+		font-size: clamp(1.25rem, 2vw, 1.65rem);
+		font-weight: 500;
+		letter-spacing: -0.035em;
+		line-height: 1.2;
+	}
+
+	.card-description {
+		margin: 0.85rem 0 0;
+		color: #746456;
+		font-size: 0.8rem;
+		line-height: 1.7;
+	}
+
+	.card-link {
+		display: inline-flex;
+		margin-top: 1.2rem;
+		align-items: center;
+		gap: 0.8rem;
+		color: #8c5136;
+		font-size: 0.72rem;
+		font-weight: 600;
+	}
+
+	.card-link:hover {
+		color: #a64f32;
+	}
+
+	@media (max-width: 760px) {
+		.highlight-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 540px) {
+		.highlight-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.card-image-link {
+			height: 250px;
+		}
+	}
+</style>
