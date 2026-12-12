@@ -1,10 +1,5 @@
 import { Resend } from 'resend';
 import type { APIRoute } from 'astro';
-import {
-	CONTACT_TO_EMAIL,
-	RESEND_API_KEY,
-	RESEND_FROM_EMAIL,
-} from 'astro:env/server';
 
 export const prerender = false;
 
@@ -141,7 +136,11 @@ export const POST: APIRoute = async ({ request }) => {
 		);
 	}
 
-	if (!RESEND_API_KEY || !CONTACT_TO_EMAIL) {
+	const resendApiKey = process.env.RESEND_API_KEY;
+	const contactEmail = process.env.CONTACT_TO_EMAIL;
+	const resendFromEmail = process.env.RESEND_FROM_EMAIL;
+
+	if (!resendApiKey || !contactEmail) {
 		console.error(
 			'Contact form configuration is missing RESEND_API_KEY or CONTACT_TO_EMAIL.',
 		);
@@ -194,10 +193,10 @@ export const POST: APIRoute = async ({ request }) => {
 </html>`;
 
 	try {
-		const resend = new Resend(RESEND_API_KEY);
+		const resend = new Resend(resendApiKey);
 		const { error } = await resend.emails.send({
-			from: RESEND_FROM_EMAIL || 'Ilocos Norte Visitor Guide <onboarding@resend.dev>',
-			to: CONTACT_TO_EMAIL,
+			from: resendFromEmail || 'Ilocos Norte Visitor Guide <onboarding@resend.dev>',
+			to: contactEmail,
 			replyTo: email,
 			subject: `New visitor message from ${subjectName}`,
 			text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
