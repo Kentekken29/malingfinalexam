@@ -1,21 +1,8 @@
 import { Resend } from 'resend';
-import type { APIRoute } from 'astro';
 
 export const prerender = false;
 
-type ContactResponseBody = {
-	success: boolean;
-	message: string;
-};
-
-type ContactDestination =
-	| '/thanks'
-	| '/error?reason=invalid'
-	| '/error?reason=configuration'
-	| '/error?reason=sender'
-	| '/error?reason=delivery';
-
-const HTML_ENTITIES: Record<string, string> = {
+const HTML_ENTITIES = {
 	'&': '&amp;',
 	'<': '&lt;',
 	'>': '&gt;',
@@ -23,16 +10,11 @@ const HTML_ENTITIES: Record<string, string> = {
 	"'": '&#39;',
 };
 
-function jsonResponse(status: number, body: ContactResponseBody) {
+function jsonResponse(status, body) {
 	return Response.json(body, { status });
 }
 
-function contactResponse(
-	request: Request,
-	status: number,
-	body: ContactResponseBody,
-	destination: ContactDestination,
-) {
+function contactResponse(request, status, body, destination) {
 	if (request.headers.get('accept')?.toLowerCase().includes('text/html')) {
 		return Response.redirect(new URL(destination, request.url), 303);
 	}
@@ -40,22 +22,22 @@ function contactResponse(
 	return jsonResponse(status, body);
 }
 
-function isRecord(value: unknown): value is Record<string, unknown> {
+function isRecord(value) {
 	return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
-function getStringField(value: unknown) {
+function getStringField(value) {
 	return typeof value === 'string' ? value.trim() : '';
 }
 
-function escapeHtml(value: string) {
+function escapeHtml(value) {
 	return value.replace(/[&<>"']/g, (character) => HTML_ENTITIES[character]);
 }
 
-export const POST: APIRoute = async ({ request }) => {
+export async function POST({ request }) {
 	const contentType =
 		request.headers.get('content-type')?.split(';')[0].trim().toLowerCase() ?? '';
-	let payload: unknown;
+	let payload;
 
 	if (contentType === 'application/json') {
 		try {
