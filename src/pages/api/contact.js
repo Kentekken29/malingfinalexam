@@ -142,37 +142,55 @@ export async function POST({ request }) {
 	}
 
 	const safeName = escapeHtml(name);
-	const safeUpperName = escapeHtml(name.toUpperCase());
 	const safeEmail = escapeHtml(email);
 	const safeMessage = escapeHtml(message).replace(/\r\n|\r|\n/g, '<br>');
 	const subjectName = name.replace(/[\r\n]+/g, ' ');
 	const html = `<!doctype html>
 <html lang="en">
-  <body style="margin:0;padding:24px 12px;background-color:#241a15;color:#f2e7d2;font-family:Arial,Helvetica,sans-serif;">
-    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+  <body style="margin:0;padding:0;background-color:#f3ecdf;color:#35251d;font-family:Arial,Helvetica,sans-serif;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#f3ecdf" style="width:100%;background-color:#f3ecdf;">
       <tr>
-        <td align="center">
-          <table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:600px;background-color:#2f231c;border:1px solid #66503e;border-radius:20px;">
+        <td align="center" style="padding:32px 16px;">
+          <table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" bgcolor="#fffdf8" style="width:100%;max-width:600px;background-color:#fffdf8;border:1px solid #e3d6c1;border-radius:16px;overflow:hidden;">
             <tr>
-              <td style="padding:32px;">
-                <p style="margin:0 0 12px;color:#d77a56;font-size:12px;font-weight:bold;letter-spacing:2px;">${safeUpperName} / ILOCOS NORTE VISITOR GUIDE</p>
-                <h1 style="margin:0 0 28px;color:#f2e7d2;font-size:26px;line-height:1.3;">New visitor message</h1>
-                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+              <td height="5" bgcolor="#d7a244" style="height:5px;background-color:#d7a244;font-size:0;line-height:0;">&nbsp;</td>
+            </tr>
+            <tr>
+              <td bgcolor="#35251d" style="padding:30px 36px;background-color:#35251d;">
+                <p style="margin:0 0 9px;color:#e3b457;font-size:11px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;">Ilocos Norte · Visitor Guide</p>
+                <h1 style="margin:0;color:#fffdf8;font-size:27px;font-weight:600;line-height:1.3;">A new message from your website</h1>
+                <p style="margin:9px 0 0;color:#d8c8aa;font-size:14px;line-height:1.6;">A visitor has sent an inquiry about Laoag and Paoay.</p>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:32px 36px;">
+                <p style="margin:0 0 22px;color:#66584b;font-size:15px;line-height:1.7;">You’ve received a new note from <strong style="color:#35251d;">${safeName}</strong>.</p>
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-collapse:collapse;">
                   <tr>
-                    <td style="padding:0 0 16px;color:#c4b39b;font-size:14px;">Name</td>
-                    <td align="right" style="padding:0 0 16px;color:#f2e7d2;font-size:14px;font-weight:bold;">${safeName}</td>
+                    <td width="100" style="padding:13px 0;border-bottom:1px solid #e8dfd1;color:#827464;font-size:11px;font-weight:bold;letter-spacing:1px;">NAME</td>
+                    <td style="padding:13px 0;border-bottom:1px solid #e8dfd1;color:#35251d;font-size:14px;font-weight:bold;">${safeName}</td>
                   </tr>
                   <tr>
-                    <td style="padding:0 0 20px;color:#c4b39b;font-size:14px;">Email</td>
-                    <td align="right" style="padding:0 0 20px;color:#e3b457;font-size:14px;">${safeEmail}</td>
+                    <td width="100" style="padding:13px 0;border-bottom:1px solid #e8dfd1;color:#827464;font-size:11px;font-weight:bold;letter-spacing:1px;">EMAIL</td>
+                    <td style="padding:13px 0;border-bottom:1px solid #e8dfd1;color:#8c5136;font-size:14px;word-break:break-word;">${safeEmail}</td>
                   </tr>
                 </table>
-                <p style="margin:0 0 10px;color:#c4b39b;font-size:14px;font-weight:bold;">Message</p>
-                <div style="padding:16px;background-color:#241a15;border:1px solid #66503e;border-radius:12px;color:#f2e7d2;font-size:15px;line-height:1.6;overflow-wrap:anywhere;">${safeMessage}</div>
-                <p style="margin:24px 0 0;color:#e3b457;font-size:14px;font-weight:bold;">Reply directly to this email to contact ${safeName}.</p>
+                <h2 style="margin:26px 0 10px;color:#35251d;font-size:15px;font-weight:bold;">Their message</h2>
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                  <tr>
+                    <td bgcolor="#f7f2e8" style="padding:18px;background-color:#f7f2e8;border-left:3px solid #d7a244;border-radius:4px;color:#4b3b2e;font-size:14px;line-height:1.8;overflow-wrap:anywhere;">${safeMessage}</td>
+                  </tr>
+                </table>
+                <p style="margin:24px 0 0;color:#66584b;font-size:13px;line-height:1.7;">You can reply directly to this email to get back to ${safeName}.</p>
+              </td>
+            </tr>
+            <tr>
+              <td bgcolor="#f7f2e8" style="padding:19px 36px;border-top:1px solid #e8dfd1;background-color:#f7f2e8;">
+                <p style="margin:0;color:#827464;font-size:11px;line-height:1.6;">Sent from the Ilocos Norte Heritage Guide contact form.<br />Stone, sand, and stories from the north.</p>
               </td>
             </tr>
           </table>
+          <p style="margin:16px 0 0;color:#827464;font-size:11px;line-height:1.5;">Laoag &amp; Paoay · Ilocos Norte, Philippines</p>
         </td>
       </tr>
     </table>
