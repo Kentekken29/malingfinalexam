@@ -8,7 +8,7 @@ export const prerender = false;
 const reason = Astro.url.searchParams.get('reason');
 const errorMessage =
 	reason === 'configuration'
-		? 'The contact form needs RESEND_API_KEY and CONTACT_TO_EMAIL in your local .env file and Vercel settings.'
+		? 'This deployment cannot access RESEND_API_KEY or CONTACT_TO_EMAIL. In Vercel Project Settings → Environment Variables, enable both for this deployment environment (Preview or Production), then redeploy. A local .env file only applies when running the site locally.'
 		: reason === 'sender'
 			? 'Resend rejected the sender or recipient. The onboarding sender can only deliver to your Resend account email. To reach other inboxes, verify a domain in Resend and set RESEND_FROM_EMAIL.'
 			: reason === 'delivery'

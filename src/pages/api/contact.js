@@ -118,13 +118,18 @@ export async function POST({ request }) {
 		);
 	}
 
-	const resendApiKey = process.env.RESEND_API_KEY;
-	const contactEmail = process.env.CONTACT_TO_EMAIL;
-	const resendFromEmail = process.env.RESEND_FROM_EMAIL;
+	const resendApiKey = process.env.RESEND_API_KEY?.trim();
+	const contactEmail = process.env.CONTACT_TO_EMAIL?.trim();
+	const resendFromEmail = process.env.RESEND_FROM_EMAIL?.trim();
 
 	if (!resendApiKey || !contactEmail) {
+		const missingConfiguration = [
+			!resendApiKey && 'RESEND_API_KEY',
+			!contactEmail && 'CONTACT_TO_EMAIL',
+		].filter(Boolean);
+
 		console.error(
-			'Contact form configuration is missing RESEND_API_KEY or CONTACT_TO_EMAIL.',
+			`Contact form configuration is missing from this runtime: ${missingConfiguration.join(', ')}.`,
 		);
 		return contactResponse(
 			request,
